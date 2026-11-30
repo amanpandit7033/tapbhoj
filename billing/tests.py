@@ -116,7 +116,7 @@ class PlatformAdminAndBillingTests(TestCase):
 
         # Verify welcome email sent
         self.assertTrue(len(mail.outbox) >= 1)
-        self.assertIn('Welcome to TapBhoj', mail.outbox[-1].subject)
+        self.assertIn('Welcome to Azmobia', mail.outbox[-1].subject)
 
     def test_platform_toggle_restaurant(self):
         """Requirement A2: Staff can pause or activate restaurant with 1 click."""

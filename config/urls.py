@@ -1,5 +1,5 @@
 """
-URL configuration for TapBhoj project.
+URL configuration for Azmobia project.
 """
 from django.conf import settings
 from django.conf.urls.static import static

@@ -39,7 +39,7 @@ class EmailOrUsernameAuthenticationForm(AuthenticationForm):
         return self.cleaned_data
 
 
-class TapBhojLoginView(LoginView):
+class AzmobiaLoginView(LoginView):
     """Custom login view with smart redirection based on user role."""
     template_name = 'accounts/login.html'
     form_class = EmailOrUsernameAuthenticationForm

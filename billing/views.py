@@ -28,7 +28,7 @@ from .models import Plan, Subscription
 
 
 # ==============================================================================
-# Platform Admin Views (Restricted to TapBhoj Staff)
+# Platform Admin Views (Restricted to Azmobia Staff)
 # ==============================================================================
 
 @staff_member_required(login_url='login')
@@ -205,17 +205,17 @@ def platform_restaurant_create(request):
 
                 # 5. Send Welcome Email
                 login_url = request.build_absolute_uri(reverse('login'))
-                subject = f"Welcome to TapBhoj - Your Digital Menu is Ready ({restaurant.name})"
+                subject = f"Welcome to Azmobia - Your Digital Menu is Ready ({restaurant.name})"
                 message = (
                     f"Hello,\n\n"
-                    f"Your TapBhoj restaurant account for '{restaurant.name}' has been created!\n\n"
+                    f"Your Azmobia restaurant account for '{restaurant.name}' has been created!\n\n"
                     f"Login Details:\n"
                     f"Dashboard URL: {login_url}\n"
                     f"Username: {user.username}\n"
                     f"Password: {form.cleaned_data['owner_password']}\n\n"
                     f"Public Menu URL: {request.build_absolute_uri(reverse('public:menu', kwargs={'slug': restaurant.slug}))}\n\n"
                     f"You have a {trial_days}-day free trial active until {subscription.trial_end.strftime('%d %b %Y')}.\n\n"
-                    f"Welcome aboard!\nTapBhoj Team"
+                    f"Welcome aboard!\nAzmobia Team"
                 )
                 try:
                     send_mail(

@@ -5,7 +5,7 @@ from menu.models import Category, MenuItem
 
 
 class Command(BaseCommand):
-    help = 'Seeds pilot restaurant data for TapBhoj'
+    help = 'Seeds pilot restaurant data for Azmobia'
 
     def handle(self, *args, **options):
         # Create or update Pilot Restaurant

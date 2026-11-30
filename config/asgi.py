@@ -1,5 +1,5 @@
 """
-ASGI config for TapBhoj project.
+ASGI config for Azmobia project.
 """
 
 import os

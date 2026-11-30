@@ -1,5 +1,5 @@
 """
-Django settings for TapBhoj project.
+Django settings for Azmobia project.
 """
 
 import os
@@ -55,7 +55,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'channels',
-    # TapBhoj apps
+    # Azmobia apps
     'core.apps.CoreConfig',
     'accounts.apps.AccountsConfig',
     'restaurants.apps.RestaurantsConfig',
