@@ -3,7 +3,7 @@
 <html lang="en" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>{% block title %}TapBhoj - Digital Menu & WhatsApp Ordering{% endblock %}</title>
   
   <!-- Preconnect Google Fonts -->
@@ -17,6 +17,37 @@
   <style>
     /* Prevent Alpine Flash of Unstyled Content (FOUC) */
     [x-cloak] { display: none !important; }
+    :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); }
+    html { -webkit-tap-highlight-color: transparent; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+    * { scrollbar-width: thin; scrollbar-color: rgba(15, 23, 42, 0.18) transparent; }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-button { display: none; }
+    *::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.18); border-radius: 9999px; }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(40, 56, 145, 0.36); }
+    .dark * { scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+    .dark *::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); }
+    .dark *::-webkit-scrollbar-thumb:hover { background: rgba(26, 201, 191, 0.48); }
+    .no-scrollbar { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+    button, a, [role="button"] { touch-action: manipulation; }
+    .pub-glass { background: rgba(255, 255, 255, 0.84); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72); }
+    .dark .pub-glass { background: rgba(30, 41, 59, 0.82); border-color: rgba(255, 255, 255, 0.1); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+    .pub-btn { transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms var(--ease-out); }
+    .pub-btn:active { transform: scale(0.97); }
+    @keyframes pub-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .pub-enter { animation: pub-fade-up 340ms var(--ease-out) both; }
+    @media (max-width: 639px) {
+      input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .pub-glass { background: #ffffff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+      .dark .pub-glass { background: #1e293b !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 120ms !important; }
+      .pub-enter { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
   </style>
   
   <!-- Alpine.js for lightweight client interactivity -->

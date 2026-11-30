@@ -7,21 +7,21 @@
 <div class="space-y-4">
 
     <!-- Top Header & Live Pulse Toolbar -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="plat-enter flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-50 text-primary-700 border border-primary-200">
+                <span class="plat-glass inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold text-primary-700 tracking-[0.04em] uppercase">
                     Operations Pulse
                 </span>
-                <span class="text-xs text-slate-400 font-mono">{{ today_date|date:"l, d M Y" }}</span>
+                <span class="text-xs text-slate-500 font-mono tracking-[0.01em]">{{ today_date|date:"l, d M Y" }}</span>
             </div>
-            <h1 class="text-xl font-bold text-slate-900 tracking-tight">Today's Operations Dashboard</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Real-time today operational counts, order volume, dining activity, and store performance.</p>
+            <h1 class="text-[1.35rem] sm:text-2xl font-bold text-slate-950 tracking-[-0.02em] leading-[1.15]">Today's Operations Dashboard</h1>
+            <p class="text-xs text-slate-600 mt-1 leading-[1.45] tracking-[0.005em]">Real-time today operational counts, order volume, dining activity, and store performance.</p>
         </div>
 
         <div class="flex items-center flex-wrap gap-2">
             <!-- Real-time Live Badge -->
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-2xs">
+            <div class="plat-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-800">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -31,7 +31,7 @@
 
             <!-- Refresh Button -->
             <button onclick="window.location.reload()" 
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-2xs transition-all cursor-pointer"
+                    class="plat-glass plat-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-white text-xs font-semibold text-slate-700 cursor-pointer"
                     title="Reload latest counts">
                 <svg class="ic text-slate-500" style="width:.85rem;height:.85rem" fill="none" stroke="currentColor"><use href="#i-cog"/></svg>
                 <span>Refresh</span>
@@ -39,7 +39,7 @@
 
             <!-- Onboard Store Quick Button -->
             <a href="{% url 'platform:restaurant_create' %}" 
-               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primary-700 text-white font-semibold text-xs shadow-xs hover:shadow-sm transition-all">
+               class="plat-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primary-700 text-white font-semibold text-xs shadow-sm">
                 <svg class="ic" style="width:.9rem;height:.9rem" fill="none" stroke="currentColor"><use href="#i-plus"/></svg>
                 <span>Onboard Store</span>
             </a>
@@ -47,44 +47,44 @@
     </div>
 
     <!-- 5 Primary Metric KPI Cards for TODAY -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+    <div class="plat-enter plat-enter-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 tabular-nums">
         
         <!-- Card 1: Today's Total Orders -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between relative overflow-hidden group hover:border-primary-200 transition-all">
+        <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between gap-3 mb-2">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Today's Orders</span>
-                <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.05em]">Today's Orders</span>
+                <span class="w-8 h-8 rounded-xl bg-blue-50/90 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
                     <svg class="ic" style="width:1.1rem;height:1.1rem" fill="none" stroke="currentColor"><use href="#i-grid"/></svg>
                 </span>
             </div>
             <div>
-                <p class="text-3xl font-black text-slate-900 tracking-tight font-mono">{{ today_order_count }}</p>
-                <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
-                    <span class="text-slate-500">Gross GMV</span>
-                    <span class="font-bold text-slate-800 font-mono">₹{{ today_volume|floatformat:0 }}</span>
+                <p class="text-[1.85rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono">{{ today_order_count }}</p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200/60 text-xs">
+                    <span class="text-slate-600">Gross GMV</span>
+                    <span class="font-bold text-slate-900 font-mono">₹{{ today_volume|floatformat:0 }}</span>
                 </div>
-                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-500 tracking-[0.01em]">
                     <span>Avg Order Value</span>
-                    <span class="font-semibold text-slate-600 font-mono">₹{{ today_aov|floatformat:0 }}</span>
+                    <span class="font-semibold text-slate-700 font-mono">₹{{ today_aov|floatformat:0 }}</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 2: Verified UPI Collections -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between relative overflow-hidden group hover:border-emerald-200 transition-all">
+        <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between gap-3 mb-2">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Today's Revenue</span>
-                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.05em]">Today's Revenue</span>
+                <span class="w-8 h-8 rounded-xl bg-emerald-50/90 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
                     <svg class="ic" style="width:1.1rem;height:1.1rem" fill="none" stroke="currentColor"><use href="#i-coin"/></svg>
                 </span>
             </div>
             <div>
-                <p class="text-3xl font-black text-emerald-700 tracking-tight font-mono">₹{{ today_paid_volume|floatformat:0 }}</p>
-                <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
-                    <span class="text-slate-500">Verified Paid Orders</span>
+                <p class="text-[1.85rem] font-black text-emerald-700 tracking-[-0.03em] leading-none font-mono">₹{{ today_paid_volume|floatformat:0 }}</p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200/60 text-xs">
+                    <span class="text-slate-600">Verified Paid Orders</span>
                     <span class="font-bold text-emerald-700 font-mono">{{ today_paid_count }}</span>
                 </div>
-                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-500 tracking-[0.01em]">
                     <span>Direct Merchant UPI</span>
                     <span class="font-semibold text-emerald-600">0% Commission</span>
                 </div>
@@ -92,65 +92,65 @@
         </div>
 
         <!-- Card 3: Active Dining Tables -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between relative overflow-hidden group hover:border-indigo-200 transition-all">
+        <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between gap-3 mb-2">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Live Active Tables</span>
-                <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.05em]">Live Active Tables</span>
+                <span class="w-8 h-8 rounded-xl bg-indigo-50/90 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100">
                     <svg class="ic" style="width:1.1rem;height:1.1rem" fill="none" stroke="currentColor"><use href="#i-users"/></svg>
                 </span>
             </div>
             <div>
-                <p class="text-3xl font-black text-indigo-700 tracking-tight font-mono">{{ active_tables_count }}</p>
-                <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
-                    <span class="text-slate-500">Live Customer Carts</span>
+                <p class="text-[1.85rem] font-black text-indigo-700 tracking-[-0.03em] leading-none font-mono">{{ active_tables_count }}</p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200/60 text-xs">
+                    <span class="text-slate-600">Live Customer Carts</span>
                     <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
                         Real-time
                     </span>
                 </div>
-                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-500 tracking-[0.01em]">
                     <span>Across all active restaurants</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 4: Stores Active Today -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between relative overflow-hidden group hover:border-amber-200 transition-all">
+        <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between gap-3 mb-2">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Stores Today</span>
-                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.05em]">Active Stores Today</span>
+                <span class="w-8 h-8 rounded-xl bg-amber-50/90 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
                     <svg class="ic" style="width:1.1rem;height:1.1rem" fill="none" stroke="currentColor"><use href="#i-book"/></svg>
                 </span>
             </div>
             <div>
                 <div class="flex items-baseline gap-1.5 font-mono">
-                    <p class="text-3xl font-black text-slate-900 tracking-tight">{{ stores_active_today_count }}</p>
-                    <span class="text-xs text-slate-400 font-semibold font-sans">/ {{ active_stores_count }} active</span>
+                    <p class="text-[1.85rem] font-black text-slate-950 tracking-[-0.03em] leading-none">{{ stores_active_today_count }}</p>
+                    <span class="text-xs text-slate-500 font-semibold font-sans">/ {{ active_stores_count }} active</span>
                 </div>
-                <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
-                    <span class="text-slate-500">Total Registered</span>
-                    <span class="font-bold text-slate-800 font-mono">{{ total_stores_count }}</span>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200/60 text-xs">
+                    <span class="text-slate-600">Total Registered</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ total_stores_count }}</span>
                 </div>
-                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-500 tracking-[0.01em]">
                     <span>Receiving orders today</span>
                 </div>
             </div>
         </div>
 
         <!-- Card 5: New Stores Today -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between relative overflow-hidden group hover:border-purple-200 transition-all">
+        <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between gap-3 mb-2">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">New Stores Today</span>
-                <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 border border-purple-100">
+                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.05em]">New Stores Today</span>
+                <span class="w-8 h-8 rounded-xl bg-purple-50/90 text-purple-600 flex items-center justify-center shrink-0 border border-purple-100">
                     <svg class="ic" style="width:1.1rem;height:1.1rem" fill="none" stroke="currentColor"><use href="#i-plus"/></svg>
                 </span>
             </div>
             <div>
-                <p class="text-3xl font-black text-purple-700 tracking-tight font-mono">{{ new_stores_today_count }}</p>
-                <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
-                    <span class="text-slate-500">Signups in 24h</span>
+                <p class="text-[1.85rem] font-black text-purple-700 tracking-[-0.03em] leading-none font-mono">{{ new_stores_today_count }}</p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200/60 text-xs">
+                    <span class="text-slate-600">Signups in 24h</span>
                     <span class="font-bold text-purple-700 font-mono">+{{ new_stores_today_count }}</span>
                 </div>
-                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-500 tracking-[0.01em]">
                     <span>Onboarded today</span>
                 </div>
             </div>
@@ -159,13 +159,13 @@
     </div>
 
     <!-- Operational Status Bar for Today's Orders -->
-    <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
+    <div class="plat-glass plat-enter plat-enter-2 rounded-2xl p-4 sm:p-5 tabular-nums">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-slate-200/60">
             <div>
-                <h3 class="text-xs font-bold text-slate-900">Today's Order Status Breakdown</h3>
-                <p class="text-[11px] text-slate-500">Real-time distribution of today's {{ today_order_count }} order{% if today_order_count != 1 %}s{% endif %}</p>
+                <h3 class="text-sm font-bold text-slate-900 tracking-[-0.01em]">Today's Order Status Breakdown</h3>
+                <p class="text-[11px] text-slate-500 tracking-[0.01em]">Real-time distribution of today's {{ today_order_count }} order{% if today_order_count != 1 %}s{% endif %}</p>
             </div>
-            <a href="{% url 'platform:live_orders' %}" class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-700">
+            <a href="{% url 'platform:live_orders' %}" class="plat-btn inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-700">
                 <span>View Full Live Orders Monitor</span>
                 <span>&rarr;</span>
             </a>
@@ -217,20 +217,20 @@
     </div>
 
     <!-- Main Workspace Grid: 2 Columns -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+    <div class="plat-enter plat-enter-3 grid grid-cols-1 lg:grid-cols-12 gap-3.5">
 
         <!-- Left Column: Today's Real-Time Order Stream (8 cols) -->
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
-            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="lg:col-span-8 plat-glass rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-4 sm:p-5 border-b border-slate-200/60 flex items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-bold text-slate-900">Today's Live Order Stream</h2>
-                    <p class="text-xs text-slate-500">Feed of the latest customer orders received today across all stores</p>
+                    <h2 class="text-base font-bold text-slate-900 tracking-[-0.015em]">Today's Live Order Stream</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Feed of the latest customer orders received today across all stores</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100/90 text-slate-700 tabular-nums">
                         {{ today_order_count }} Today
                     </span>
-                    <a href="{% url 'platform:live_orders' %}" class="text-xs font-bold text-primary hover:text-primary-700 hidden sm:inline">
+                    <a href="{% url 'platform:live_orders' %}" class="plat-btn text-xs font-bold text-primary hover:text-primary-700 hidden sm:inline">
                         Full Stream &rarr;
                     </a>
                 </div>
@@ -334,13 +334,13 @@
         </div>
 
         <!-- Right Column: Top Stores Today & Quick Platform Actions (4 cols) -->
-        <div class="lg:col-span-4 space-y-6">
+        <div class="lg:col-span-4 space-y-4">
 
             <!-- Today's Top Performing Stores Leaderboard -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5">
-                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <div class="plat-glass rounded-2xl p-4 sm:p-5 tabular-nums">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/60">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900">Today's Top Stores</h3>
+                        <h3 class="text-sm font-bold text-slate-900 tracking-[-0.01em]">Today's Top Stores</h3>
                         <p class="text-xs text-slate-500">Ranked by today's order count &amp; revenue</p>
                     </div>
                     <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs border border-amber-100">
@@ -383,10 +383,10 @@
             </div>
 
             <!-- Operations Quick Shortcuts -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5">
-                <h3 class="text-sm font-bold text-slate-900 mb-3">Platform Operations</h3>
+            <div class="plat-glass rounded-2xl p-4 sm:p-5">
+                <h3 class="text-sm font-bold text-slate-900 tracking-[-0.01em] mb-3">Platform Operations</h3>
                 <div class="space-y-2 text-xs">
-                    <a href="{% url 'platform:restaurant_create' %}" class="flex items-center justify-between p-2.5 rounded-xl bg-primary-50/70 hover:bg-primary-100/70 text-primary-900 font-semibold transition-colors">
+                    <a href="{% url 'platform:restaurant_create' %}" class="plat-btn flex items-center justify-between p-2.5 rounded-xl bg-primary-50/80 hover:bg-primary-100/80 text-primary-900 font-semibold">
                         <span class="flex items-center gap-2">
                             <svg class="ic text-primary-700" style="width:.95rem;height:.95rem" fill="none" stroke="currentColor"><use href="#i-plus"/></svg>
                             <span>Onboard New Restaurant</span>

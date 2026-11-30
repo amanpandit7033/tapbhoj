@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block content %}
-<div class="flex h-screen overflow-hidden bg-[#f4f5f7]" style="height:100dvh"
+<div class="app-shell flex h-screen overflow-hidden" style="height:100dvh"
      x-data="{
          mobileSidebarOpen: false,
          sidebarCollapsed: localStorage.getItem('tapbhoj_sidebar_collapsed') === 'true',
@@ -34,7 +34,7 @@
                'sidebar-collapsed lg:w-[4.5rem]': sidebarCollapsed,
                'lg:w-64': !sidebarCollapsed
            }"
-           class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 transition-all duration-300 ease-in-out lg:static lg:inset-auto flex flex-col shrink-0 shadow-sm lg:shadow-none">
+           class="app-sidebar fixed inset-y-0 left-0 z-50 w-64 lg:static lg:inset-auto flex flex-col shrink-0 shadow-xl lg:shadow-none">
 
         <!-- Logo / Store Header -->
         <div class="h-16 flex items-center justify-between px-4 sm:px-5 shrink-0 logo-header border-b border-slate-100">
@@ -110,8 +110,10 @@
             <!-- Tables & QR Cards -->
             {% if request.staff_role == 'owner' or request.staff_role == 'manager' or request.staff_role == 'waiter' %}
             <a href="{% url 'dashboard:tables' %}" title="Tables & QR Cards" class="nl{% if 'tables' in request.resolver_match.url_name %} on{% endif %}">
-                <svg class="ic shrink-0" fill="none" stroke="currentColor"><use href="#i-grid"/></svg>
-                <span class="nav-text truncate">Tables & QR Cards</span>
+                <svg class="ic shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h2m2 0h3m-5-3v2m0 3v2m3-2v2"/>
+                </svg>
+                <span class="nav-text truncate">Tables &amp; QR Cards</span>
             </a>
             {% endif %}
 
@@ -134,8 +136,10 @@
 
             <!-- Subscription & Plans -->
             <a href="{% url 'dashboard:subscription' %}" title="Subscription & Plans" class="nl{% if 'subscription' in request.resolver_match.url_name %} on{% endif %}">
-                <svg class="ic shrink-0" fill="none" stroke="currentColor"><use href="#i-coin"/></svg>
-                <span class="nav-text truncate">Subscription & Plans</span>
+                <svg class="ic shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                <span class="nav-text truncate">Subscription &amp; Plans</span>
             </a>
 
             <!-- Store Profile -->
@@ -146,30 +150,32 @@
             {% endif %}
         </div>
 
-        <!-- Pinned Bottom User Bar -->
-        <div class="p-3 border-t border-slate-100 flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-8 h-8 rounded-full bg-primary-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
-                    {{ request.user.username|slice:":1"|upper }}
-                </span>
-                <div class="nav-text truncate">
-                    <p class="text-xs font-bold text-slate-800 truncate leading-tight">{{ request.user.username }}</p>
-                    <p class="text-[10px] text-slate-400 font-medium">
-                        {% if request.user.owner_profile %}Store Owner{% elif request.user.staff_profile %}{{ request.user.staff_profile.get_role_display }}{% else %}Staff{% endif %}
-                    </p>
+        <!-- Pinned Bottom User Capsule -->
+        <div class="p-3 shrink-0">
+            <div class="app-glass rounded-2xl p-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-primary-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                        {{ request.user.username|slice:":1"|upper }}
+                    </span>
+                    <div class="nav-text truncate">
+                        <p class="text-xs font-bold text-slate-900 truncate leading-tight tracking-[-0.01em]">{{ request.user.username }}</p>
+                        <p class="text-[10px] text-slate-500 font-semibold">
+                            {% if request.user.owner_profile %}Store Owner{% elif request.user.staff_profile %}{{ request.user.staff_profile.get_role_display }}{% else %}Staff{% endif %}
+                        </p>
+                    </div>
                 </div>
+                <form method="post" action="{% url 'logout' %}" class="shrink-0">
+                    {% csrf_token %}
+                    <button type="submit" class="app-btn p-1.5 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Sign Out" aria-label="Sign Out">
+                        <svg class="ic" style="width:1rem;height:1rem" fill="none" stroke="currentColor"><use href="#i-out"/></svg>
+                    </button>
+                </form>
             </div>
-            <form method="post" action="{% url 'logout' %}" class="shrink-0">
-                {% csrf_token %}
-                <button type="submit" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Sign Out">
-                    <svg class="ic" style="width:1rem;height:1rem" fill="none" stroke="currentColor"><use href="#i-out"/></svg>
-                </button>
-            </form>
         </div>
     </aside>
 
     <!-- Main Workspace Column -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#f4f5f7]">
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
 
         <!-- Impersonation Active Banner (Staff Assist Mode) -->
         {% if is_impersonating %}
@@ -194,8 +200,8 @@
         </div>
         {% endif %}
 
-        <!-- Top Header Bar with Vibrant RCS Gradient -->
-        <header class="h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0 sticky top-0 z-30 shadow-sm border-b border-black/10" style="background: linear-gradient(90deg, #1ac9bf 0%, #283891 100%);">
+        <!-- Top Header Bar with Vibrant Brand Gradient -->
+        <header class="app-header h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0 sticky top-0 z-30">
             
             <div class="flex items-center gap-3 min-w-0">
                 <!-- Hamburger / Collapse Toggle -->
@@ -249,8 +255,8 @@
                     <!-- Notifications Dropdown Dialog Box (Latest 5 Notifications) -->
                     <div x-show="notifOpen" x-cloak style="display: none;"
                          x-transition:enter="transition ease-out duration-150" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100"
-                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95"
-                         class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200/90 shadow-2xl py-3 z-50 origin-top-right text-slate-900">
+                         x-transition:leave="transition ease-out duration-100" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95"
+                         class="app-popover absolute right-0 mt-2.5 w-80 sm:w-96 rounded-2xl py-3 z-50 origin-top-right text-slate-900">
                         
                         <!-- Dialog Header -->
                         <div class="px-4 pb-2.5 mb-1 border-b border-slate-100 flex items-center justify-between">
@@ -338,9 +344,9 @@
 
                     <!-- Dropdown Card -->
                     <div x-show="userMenuOpen" x-cloak style="display: none;"
-                         x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100"
-                         x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95"
-                         class="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl py-2 z-50 origin-top-right">
+                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100"
+                         x-transition:leave="transition ease-out duration-100" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95"
+                         class="app-popover absolute right-0 mt-2.5 w-64 rounded-2xl py-2 z-50 origin-top-right">
                         
                         <div class="px-4 pb-2.5 mb-1 border-b border-slate-100">
                             <p class="text-sm font-semibold text-slate-900 truncate">{{ restaurant.name }}</p>

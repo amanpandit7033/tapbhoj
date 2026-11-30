@@ -6,33 +6,33 @@
 <div class="max-w-3xl mx-auto space-y-6">
 
   <!-- Breadcrumbs & Quick Back Link -->
-  <div class="flex items-center space-x-2 text-xs">
-    <a href="{% url 'platform:stores' %}" 
-       class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition-colors shadow-2xs">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-      <span class="font-semibold">Stores</span>
+  <div class="plat-enter flex items-center gap-2 text-xs">
+    <a href="{% url 'platform:stores' %}"
+       class="plat-glass plat-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-slate-700 hover:text-slate-950 font-semibold">
+      <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      <span>Stores</span>
     </a>
-    <span class="text-slate-300">/</span>
-    <span class="font-bold text-slate-900">Onboard Restaurant</span>
+    <span class="text-slate-400">/</span>
+    <span class="font-semibold text-slate-800">Onboard Restaurant</span>
   </div>
 
   <!-- Header -->
-  <div class="border-b border-slate-200/80 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <div class="plat-enter plat-enter-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+      <h1 class="text-[1.4rem] sm:text-2xl font-bold text-slate-950 tracking-[-0.02em] leading-[1.15]">
         Onboard Restaurant (1-Step Setup)
       </h1>
-      <p class="text-xs text-slate-500 mt-0.5">
+      <p class="text-xs sm:text-[0.8125rem] text-slate-600 mt-1 leading-[1.45]">
         Provisions restaurant record, owner login account, trial subscription, and menu QR routing in a single transaction.
       </p>
     </div>
   </div>
 
-  <form method="post" class="space-y-6">
+  <form method="post" class="space-y-5">
     {% csrf_token %}
 
     <!-- 1. Restaurant Information -->
-    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-5">
+    <div class="plat-glass plat-enter plat-enter-2 rounded-3xl p-6 space-y-5">
       <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
         <div class="w-9 h-9 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center shrink-0 shadow-2xs">
           <svg class="w-5 h-5" fill="none" stroke="currentColor"><use href="#i-grid"/></svg>
@@ -105,7 +105,7 @@
     </div>
 
     <!-- 2. Owner User Account Details -->
-    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-5">
+    <div class="plat-glass plat-enter plat-enter-3 rounded-3xl p-6 space-y-5">
       <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 shadow-2xs">
           <svg class="w-5 h-5" fill="none" stroke="currentColor"><use href="#i-user"/></svg>
@@ -197,7 +197,7 @@
             <button type="button" 
                     @click="open = !open" 
                     @keydown.escape.window="open = false"
-                    class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 flex items-center justify-between hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-600 shadow-xs transition-all cursor-pointer">
+                    class="plat-btn w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 flex items-center justify-between hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-600 shadow-xs transition-all cursor-pointer">
               <span class="truncate" x-text="selectedLabel"></span>
               <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -207,13 +207,13 @@
             <div x-show="open" 
                  @click.outside="open = false" 
                  x-cloak 
-                 x-transition:enter="transition ease-out duration-100" 
-                 x-transition:enter-start="opacity-0 translate-y-1 scale-98" 
+                 x-transition:enter="transition ease-out duration-150 origin-top" 
+                 x-transition:enter-start="opacity-0 -translate-y-1 scale-95" 
                  x-transition:enter-end="opacity-100 translate-y-0 scale-100" 
-                 x-transition:leave="transition ease-in duration-75" 
+                 x-transition:leave="transition ease-out duration-100 origin-top" 
                  x-transition:leave-start="opacity-100 translate-y-0 scale-100" 
-                 x-transition:leave-end="opacity-0 translate-y-1 scale-98" 
-                 class="absolute left-0 right-0 z-50 mt-1.5 bg-white rounded-xl border border-slate-200/90 shadow-xl py-1 max-h-60 overflow-y-auto">
+                 x-transition:leave-end="opacity-0 -translate-y-1 scale-95" 
+                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-xl py-1 max-h-60 overflow-y-auto">
               {% for choice in form.initial_plan.field.choices %}
               <div @click="selectedVal = '{{ choice.0 }}'; selectedLabel = '{{ choice.1|escapejs }}'; open = false"
                    class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
@@ -231,13 +231,13 @@
     </div>
 
     <!-- Submit Action -->
-    <div class="pt-2 flex items-center justify-end space-x-3">
+    <div class="pt-2 flex items-center justify-end gap-3">
       <a href="{% url 'platform:stores' %}"
-         class="min-h-[42px] px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer">
+         class="plat-btn min-h-[42px] px-5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white shadow-2xs inline-flex items-center cursor-pointer">
         Cancel
       </a>
       <button type="submit"
-              class="min-h-[42px] px-6 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs shadow-xs flex items-center space-x-2 transition-all cursor-pointer">
+              class="plat-btn min-h-[42px] px-6 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs shadow-sm flex items-center gap-2 cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
         <span>Complete Onboarding &amp; Provision</span>
       </button>

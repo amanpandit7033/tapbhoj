@@ -4,30 +4,30 @@
 {% block title %}Menu Manager - {{ restaurant.name }}{% endblock %}
 
 {% block dashboard_content %}
-<div class="space-y-6">
+<div class="space-y-6 tabular-nums">
 
   <!-- Header with Primary Actions -->
-  <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="app-glass app-enter rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="flex items-center space-x-3">
       <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor"><use href="#i-book"/></svg>
       </div>
       <div>
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Menu Manager</h1>
-        <p class="text-xs text-slate-500">Manage categories, dishes, prices, and 1-tap sold-out stock toggles.</p>
+        <h1 class="text-xl font-bold text-slate-950 tracking-[-0.02em]">Menu Manager</h1>
+        <p class="text-xs text-slate-600">Manage categories, dishes, prices, and 1-tap sold-out stock toggles.</p>
       </div>
     </div>
     
     {% if request.staff_role == 'owner' or request.staff_role == 'manager' %}
     <div class="flex items-center space-x-2.5">
       <a href="{% url 'dashboard:category_create' %}"
-         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer">
+         class="app-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white/90 text-slate-700 text-xs font-semibold hover:bg-white shadow-2xs cursor-pointer">
         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/></svg>
         <span>Add Category</span>
       </a>
 
       <a href="{% url 'dashboard:item_create' %}"
-         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs transition-opacity cursor-pointer">
+         class="app-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.5v15m7.5-7.5h-15"/></svg>
         <span>Add Dish</span>
       </a>
@@ -37,19 +37,19 @@
 
   <!-- Categories & Dishes List -->
   {% if not categories %}
-    <div class="bg-white rounded-2xl p-10 sm:p-14 border border-slate-200/90 text-center space-y-4 shadow-xs">
+    <div class="app-glass rounded-2xl p-10 sm:p-14 text-center space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-primary-50 text-primary-600 border border-primary-100 flex items-center justify-center">
         <svg class="w-7 h-7" fill="none" stroke="currentColor"><use href="#i-book"/></svg>
       </div>
       <div class="space-y-1">
-        <h3 class="font-bold text-lg text-slate-900">No Menu Categories Yet</h3>
+        <h3 class="font-bold text-lg text-slate-900 tracking-[-0.02em]">No Menu Categories Yet</h3>
         <p class="text-xs text-slate-500 max-w-sm mx-auto">
           Start by organizing your food menu into categories (e.g. Starters, Main Course, Breads, Beverages).
         </p>
       </div>
       {% if request.staff_role == 'owner' or request.staff_role == 'manager' %}
       <a href="{% url 'dashboard:category_create' %}"
-         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs shadow-xs transition-opacity cursor-pointer">
+         class="app-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs shadow-xs transition-opacity cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/></svg>
         <span>Create First Category</span>
       </a>
@@ -61,7 +61,7 @@
         <section class="space-y-3">
           
           <!-- Category Header Bar -->
-          <div class="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-slate-200/90 shadow-2xs">
+          <div class="flex items-center justify-between app-glass px-5 py-3.5 rounded-2xl">
             <div class="flex items-center space-x-2.5">
               <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-xs font-mono font-bold">
                 {{ category.position }}
@@ -97,7 +97,7 @@
           </div>
 
           <!-- Dishes in Category -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden divide-y divide-slate-100">
+          <div class="app-glass rounded-2xl overflow-hidden divide-y divide-slate-100/80">
             {% for item in category.items.all %}
               <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors {% if not item.is_available %}bg-amber-50/40{% else %}hover:bg-slate-50/60{% endif %}">
                 

@@ -435,11 +435,15 @@ def platform_live_orders(request):
     total_gmv = OrderLog.objects.aggregate(s=Sum('total_amount'))['s'] or 0
     total_orders_count = OrderLog.objects.count()
 
+    from django.core.paginator import Paginator
+
     restaurants = Restaurant.objects.all().order_by('name')
-    orders = orders_qs[:100]
+    paginator = Paginator(orders_qs, 10)
+    page_obj = paginator.get_page(request.GET.get('page'))
 
     return render(request, 'platform/live_orders.html', {
-        'orders': orders,
+        'orders': page_obj,
+        'page_obj': page_obj,
         'restaurants': restaurants,
         'selected_restaurant': restaurant_id,
         'selected_status': status_filter,

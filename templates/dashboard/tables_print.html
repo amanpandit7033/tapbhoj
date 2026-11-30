@@ -7,6 +7,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
+    html { -webkit-tap-highlight-color: transparent; }
+    .app-btn { transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease; }
+    .app-btn:active { transform: scale(0.97); }
     @media print {
       body { background: white !important; }
       .no-print { display: none !important; }
@@ -17,17 +20,17 @@
 <body class="bg-gray-100 text-gray-900 font-sans p-6">
 
   <!-- Print Action Toolbar -->
-  <div class="no-print max-w-4xl mx-auto mb-6 p-4 bg-white rounded-2xl shadow-sm flex items-center justify-between">
+  <div class="no-print max-w-4xl mx-auto mb-6 p-4 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm flex items-center justify-between">
     <div>
-      <h1 class="text-lg font-bold font-heading">Print Table Cards</h1>
+      <h1 class="text-lg font-bold font-heading tracking-[-0.02em]">Print Table Cards</h1>
       <p class="text-xs text-gray-500">Ready to print for table tents, stickers, or acrylic holders.</p>
     </div>
     <div class="flex items-center space-x-3">
-      <button onclick="window.print()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-tapbhoj-brand text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity">
+      <button onclick="window.print()" class="app-btn inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-tapbhoj-brand text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity cursor-pointer">
         <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
         <span>Print Cards</span>
       </button>
-      <button onclick="window.close()" class="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold">
+      <button onclick="window.close()" class="app-btn px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold hover:bg-gray-50 transition-colors cursor-pointer">
         Close
       </button>
     </div>

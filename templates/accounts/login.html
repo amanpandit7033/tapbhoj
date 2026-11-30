@@ -5,36 +5,143 @@
 
 {% block content %}
 <style>
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  .login-shell {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-optical-sizing: auto;
+  }
   .fld {
     width: 100%;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: rgba(255, 255, 255, 0.95);
     color: #0f172a;
     border-radius: 0.75rem;
     padding: 0.75rem 1rem;
-    font-size: 0.875rem;
+    font-size: 1rem; /* 16px prevents iOS Safari auto-zoom on focus */
+    line-height: 1.4;
     font-weight: 500;
-    transition: border-color .15s, box-shadow .15s, background .15s;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 150ms var(--ease-out);
   }
-  .fld::placeholder { color: #94a3b8; }
+  .fld::placeholder { color: #64748b; }
   .fld:focus {
     outline: 0;
     background: #ffffff;
     border-color: #283891;
-    box-shadow: 0 0 0 4px #dce2f5;
+    box-shadow: 0 0 0 3.5px rgba(40, 56, 145, 0.18);
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 28px 64px -16px rgba(2, 6, 23, 0.55);
+    animation: glassMaterialize 260ms var(--ease-out) both;
+  }
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .btn-signin {
+    user-select: none;
+    touch-action: manipulation;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -2px rgba(40, 56, 145, 0.35);
+    transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out), box-shadow 150ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-signin:hover:not(:disabled) {
+      background-color: #1f2c73;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 22px -6px rgba(40, 56, 145, 0.5);
+    }
+  }
+  .btn-signin:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-eye {
+    user-select: none;
+    touch-action: manipulation;
+    transition: color 140ms var(--ease-out), transform 110ms var(--ease-out);
+  }
+  .btn-eye:active {
+    transform: scale(0.92);
+  }
+  @keyframes glassMaterialize {
+    from { opacity: 0; transform: scale(0.975) translateY(6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .err-enter {
+    animation: fadeSlideIn 180ms var(--ease-out) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-card, .err-enter {
+      animation: fadeOnly 180ms ease both;
+      transform: none;
+    }
+    .btn-signin, .btn-eye {
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .btn-signin:active:not(:disabled), .btn-eye:active {
+      transform: none;
+    }
+    @keyframes fadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-card {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .glass-dark {
+      background: #0f172a;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .glass-card {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .fld {
+      border-color: #0f172a;
+      background: #ffffff;
+    }
   }
 </style>
 
-<div class="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-12 bg-slate-900 selection:bg-[#283891] selection:text-white">
+<div class="login-shell relative min-h-screen min-h-[100dvh] w-full flex flex-col lg:grid lg:grid-cols-12 bg-slate-950 selection:bg-[#283891] selection:text-white overflow-x-hidden">
+
+  <!-- Full-Bleed Atmospheric Background -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <img src="{% static 'images/login-hero-bg.jpg' %}" alt="" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-slate-950/70 to-[#111b3a]/80"></div>
+    <div class="hidden lg:block absolute -top-32 right-12 w-96 h-96 bg-[#1ac9bf]/15 rounded-full blur-3xl"></div>
+    <div class="hidden lg:block absolute -bottom-32 left-16 w-96 h-96 bg-[#283891]/25 rounded-full blur-3xl"></div>
+  </div>
 
   <!-- LEFT: Brand Story & Live Dining Experience Mockup -->
-  <section class="order-2 lg:order-1 lg:col-span-7 relative overflow-hidden bg-slate-950 text-white px-6 py-10 sm:p-10 lg:py-8 xl:px-14 xl:py-10 hidden lg:flex flex-col justify-between lg:h-screen">
-    
-    <!-- Background Image & Dark Scrim -->
-    <div class="absolute inset-0 pointer-events-none z-0">
-      <img src="{% static 'images/login-hero-bg.jpg' %}" alt="" class="w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-slate-950/75 to-slate-900/80"></div>
-    </div>
+  <section class="order-2 lg:order-1 lg:col-span-7 relative z-10 text-white px-6 py-10 sm:p-10 lg:py-8 xl:px-14 xl:py-10 hidden lg:flex flex-col justify-between lg:h-screen">
 
     <!-- Brand Header -->
     <div class="relative z-10 flex items-center gap-3">
@@ -50,10 +157,10 @@
     <!-- Hero Showcase Grid -->
     <div class="relative z-10 my-auto min-h-0 grid gap-8 xl:grid-cols-[1fr_auto] xl:items-center">
       <div class="max-w-lg">
-        <h1 class="text-3xl sm:text-4xl xl:text-[2.6rem] font-black text-white tracking-tight leading-[1.15]">
+        <h1 class="text-[clamp(2rem,2.7vw,2.65rem)] font-bold text-white tracking-[-0.025em] leading-[1.08]">
           Menus that feel like magic, right at the diner's fingertips.
         </h1>
-        <p class="mt-4 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+        <p class="mt-4 text-[0.9375rem] sm:text-base text-slate-200/90 font-normal leading-[1.5] tracking-normal">
           TapBhoj empowers restaurant owners to take zero-commission UPI orders, deploy instant QR stands, and boost table turns.
         </p>
 
@@ -63,8 +170,8 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor"><use href="#i-shield"/></svg>
             </div>
             <div>
-              <span class="text-sm font-bold text-white block">100% Free Direct UPI Payments</span>
-              <p class="text-xs text-slate-300 leading-snug mt-0.5">Diners pay directly into your bank VPA with 0% gateway commission.</p>
+              <span class="text-sm font-semibold text-white/95 tracking-[-0.005em] leading-[1.3] block">100% Free Direct UPI Payments</span>
+              <p class="text-xs text-slate-300/90 leading-[1.45] tracking-[0.01em] mt-0.5">Diners pay directly into your bank VPA with 0% gateway commission.</p>
             </div>
           </li>
           <li class="flex items-start gap-3.5">
@@ -72,8 +179,8 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor"><use href="#i-chart"/></svg>
             </div>
             <div>
-              <span class="text-sm font-bold text-white block">Real-Time Kitchen Orders</span>
-              <p class="text-xs text-slate-300 leading-snug mt-0.5">Instant WebSocket push notifications with audio chime on your admin screen.</p>
+              <span class="text-sm font-semibold text-white/95 tracking-[-0.005em] leading-[1.3] block">Real-Time Kitchen Orders</span>
+              <p class="text-xs text-slate-300/90 leading-[1.45] tracking-[0.01em] mt-0.5">Instant WebSocket push notifications with audio chime on your admin screen.</p>
             </div>
           </li>
           <li class="flex items-start gap-3.5">
@@ -81,8 +188,8 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor"><use href="#i-grid"/></svg>
             </div>
             <div>
-              <span class="text-sm font-bold text-white block">Instant QR &amp; Table Generation</span>
-              <p class="text-xs text-slate-300 leading-snug mt-0.5">Print high-resolution acrylic QR stand sheets in 1-click for every table.</p>
+              <span class="text-sm font-semibold text-white/95 tracking-[-0.005em] leading-[1.3] block">Instant QR &amp; Table Generation</span>
+              <p class="text-xs text-slate-300/90 leading-[1.45] tracking-[0.01em] mt-0.5">Print high-resolution acrylic QR stand sheets in 1-click for every table.</p>
             </div>
           </li>
         </ul>
@@ -236,7 +343,7 @@
     </div>
 
     <!-- Bottom Metrics Strip -->
-    <dl class="relative z-10 shrink-0 grid grid-cols-4 gap-4 pt-6 border-t border-white/10">
+    <dl class="relative z-10 shrink-0 grid grid-cols-4 gap-4 pt-6 border-t border-white/10 tabular-nums">
       <div><dt class="text-[11px] font-bold text-[#1ac9bf] uppercase tracking-wider">Gateway Fee</dt><dd class="text-2xl font-black text-white tracking-tight leading-none mt-1 font-mono">0%</dd></div>
       <div><dt class="text-[11px] font-bold text-[#1ac9bf] uppercase tracking-wider">Order Latency</dt><dd class="text-2xl font-black text-white tracking-tight leading-none mt-1 font-mono">&lt; 1s</dd></div>
       <div><dt class="text-[11px] font-bold text-[#1ac9bf] uppercase tracking-wider">Setup Time</dt><dd class="text-2xl font-black text-white tracking-tight leading-none mt-1 font-mono">2 min</dd></div>
@@ -244,54 +351,92 @@
     </dl>
   </section>
 
-  <!-- RIGHT: Modern Sign-In Card -->
-  <main class="order-1 lg:order-2 lg:col-span-5 bg-white text-slate-900 p-6 sm:p-10 xl:p-14 flex flex-col justify-center min-h-screen">
-    <div class="w-full max-w-sm mx-auto py-6 space-y-6">
+  <!-- RIGHT: Liquid Glass Sign-In Panel -->
+  <main class="order-1 lg:order-2 lg:col-span-5 relative z-10 flex flex-col justify-between lg:justify-center px-4 py-6 sm:p-8 xl:p-12 min-h-screen min-h-[100dvh]" style="padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));">
+    <!-- Mobile-Only Compact Brand Header over Atmospheric Backdrop -->
+    <div class="lg:hidden w-full max-w-sm mx-auto pt-2 pb-5 space-y-3.5 text-white shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white p-1.5 shadow-md shrink-0 flex items-center justify-center">
+          <img src="{% static 'images/tapbhoj-icon.svg' %}" alt="TapBhoj" class="w-full h-full object-contain">
+        </div>
+        <div class="leading-tight">
+          <span class="block font-bold text-base text-white tracking-[-0.01em]">TapBhoj</span>
+          <span class="block text-[11px] font-semibold text-[#1ac9bf] tracking-[0.02em]">Tabletop Digital Dining</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-100">
+        <span class="glass-dark px-2.5 py-1 rounded-full">0% UPI Fee</span>
+        <span class="glass-dark px-2.5 py-1 rounded-full">Live Kitchen Orders</span>
+        <span class="glass-dark px-2.5 py-1 rounded-full">Table QR</span>
+      </div>
+    </div>
+
+    <!-- Translucent Liquid Glass Card -->
+    <div class="glass-card w-full max-w-sm mx-auto rounded-3xl p-6 sm:p-8 text-slate-900 space-y-6 my-auto" x-data="{ showPw: false, submitting: false }">
       
       <!-- Logo & Heading -->
       <div>
-        <div class="w-12 h-12 rounded-2xl bg-primary-50 border border-primary-100 p-2 shrink-0 flex items-center justify-center mb-5 shadow-2xs">
-          <img src="{% static 'images/tapbhoj-icon.svg' %}" alt="TapBhoj" class="w-full h-full object-contain">
+        <div class="hidden lg:flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200/80 p-2 shrink-0 flex items-center justify-center shadow-xs">
+            <img src="{% static 'images/tapbhoj-icon.svg' %}" alt="TapBhoj" class="w-full h-full object-contain">
+          </div>
         </div>
-        <h2 class="text-3xl font-extrabold text-slate-950 tracking-tight">Sign in</h2>
-        <p class="text-sm text-slate-500 mt-1">Manage your menu, orders, tables, and staff settings.</p>
+        <h2 class="text-[1.75rem] sm:text-[1.9rem] font-bold text-slate-950 tracking-[-0.02em] leading-[1.12]">Sign in</h2>
+        <p class="text-[0.9375rem] text-slate-700 mt-1.5 leading-[1.5] tracking-normal">Manage your menu, live orders, tables, and staff.</p>
       </div>
 
       <!-- Error Alert -->
       {% if form.errors %}
-        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium space-y-1">
-          <p class="font-bold">Invalid username or password.</p>
-          <p>Please verify your credentials and try again.</p>
+        <div role="alert" class="err-enter p-3.5 rounded-xl bg-rose-50/90 border border-rose-200/90 text-rose-800 text-xs font-medium flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>
+          <div class="space-y-0.5">
+            <p class="font-bold">Invalid username or password</p>
+            <p class="text-rose-700/90">Please check your credentials and try again.</p>
+          </div>
         </div>
       {% endif %}
 
       <!-- Sign In Form -->
-      <form method="post" action="" class="space-y-4">
+      <form method="post" action="" class="space-y-4" @submit="submitting = true">
         {% csrf_token %}
         {% if next %}
           <input type="hidden" name="next" value="{{ next }}">
         {% endif %}
 
         <div class="space-y-1.5">
-          <label for="id_username" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <label for="id_username" class="block text-xs font-semibold text-slate-700 tracking-[0.01em] leading-[1.3]">
             Username or Email
           </label>
-          <input type="text" name="username" id="id_username" required autocomplete="username" class="fld" placeholder="owner or admin">
+          <input type="text" name="username" id="id_username" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" class="fld" placeholder="owner or staff username">
         </div>
 
         <div class="space-y-1.5">
-          <label for="id_password" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <label for="id_password" class="block text-xs font-semibold text-slate-700 tracking-[0.01em] leading-[1.3]">
             Password
           </label>
-          <input type="password" name="password" id="id_password" required autocomplete="current-password" class="fld" placeholder="••••••••">
+          <div class="relative">
+            <input :type="showPw ? 'text' : 'password'" name="password" id="id_password" required autocomplete="current-password" class="fld pr-11" placeholder="••••••••">
+            <button type="button"
+                    @click="showPw = !showPw"
+                    :aria-label="showPw ? 'Hide password' : 'Show password'"
+                    class="btn-eye absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer">
+              <svg x-show="!showPw" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              <svg x-show="showPw" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+            </button>
+          </div>
         </div>
 
-        <button type="submit" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm shadow-sm transition-all active:scale-[0.99] cursor-pointer mt-2">
-          Sign In to Dashboard &rarr;
+        <button type="submit"
+                :disabled="submitting"
+                class="btn-signin w-full min-h-[46px] py-2.5 px-4 rounded-xl bg-primary-600 text-white font-bold text-sm shadow-sm cursor-pointer mt-2 flex items-center justify-center gap-2 disabled:opacity-80 disabled:cursor-wait">
+          <svg x-show="submitting" x-cloak class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+            <path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+          </svg>
+          <span x-text="submitting ? 'Signing in…' : 'Sign In to Dashboard →'">Sign In to Dashboard &rarr;</span>
         </button>
       </form>
-      <p class="text-center text-xs text-slate-400">&copy; 2026 TapBhoj &bull; All rights reserved</p>
-
+      <p class="text-center text-xs text-slate-600/90 pt-1">&copy; 2026 TapBhoj &bull; All rights reserved</p>
     </div>
   </main>
 </div>

@@ -3,320 +3,357 @@
 {% block title %}Live Orders Feed - TapBhoj Platform Admin{% endblock %}
 
 {% block platform_content %}
-<div class="space-y-4">
+<div class="space-y-5 tabular-nums">
 
   <!-- Header -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="plat-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <div class="flex items-center space-x-2.5">
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h1 class="text-[1.4rem] sm:text-2xl font-bold text-slate-950 tracking-[-0.02em] leading-[1.15]">
           Live Orders Feed
         </h1>
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
-          Real-time
+        <span class="plat-glass inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-emerald-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Real-time</span>
         </span>
       </div>
-      <p class="text-xs text-slate-500 mt-0.5">
+      <p class="text-xs sm:text-[0.8125rem] text-slate-600 mt-1 leading-[1.45] tracking-[0.005em]">
         Cross-store live orders stream and customer orders logged across all partnering restaurants.
       </p>
     </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="window.location.reload()"
+              class="plat-glass plat-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hover:bg-white text-xs font-semibold text-slate-700 cursor-pointer"
+              title="Refresh live feed">
+        <svg class="ic text-slate-500" style="width:.85rem;height:.85rem" fill="none" stroke="currentColor"><use href="#i-cog"/></svg>
+        <span>Refresh</span>
+      </button>
+    </div>
   </div>
 
-  <!-- Key Metrics Row (4 Cards) -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+  <!-- Key Metrics Row (4 Liquid Glass KPI Cards) -->
+  <div class="plat-enter plat-enter-1 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
     <!-- Today's Orders -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Today's Orders</span>
-        <div class="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+    <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.04em]">Today's Orders</span>
+        <div class="w-8 h-8 rounded-xl bg-emerald-50/90 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
         </div>
       </div>
       <div class="mt-2.5">
-        <span class="text-2xl font-extrabold text-emerald-600 tracking-tight font-mono block">{{ today_orders_count }}</span>
-        <span class="text-[10px] text-slate-400 mt-0.5 block">Placed today</span>
+        <span class="text-[1.75rem] font-black text-emerald-600 tracking-[-0.03em] leading-none font-mono block">{{ today_orders_count }}</span>
+        <span class="text-[11px] text-slate-500 tracking-[0.01em] mt-1.5 block">Placed today</span>
       </div>
     </div>
 
     <!-- Today's GMV -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Today's GMV</span>
-        <div class="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+    <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.04em]">Today's GMV</span>
+        <div class="w-8 h-8 rounded-xl bg-blue-50/90 border border-blue-100 text-[#283891] flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor"><use href="#i-coin"/></svg>
         </div>
       </div>
       <div class="mt-2.5">
-        <span class="text-2xl font-extrabold text-slate-900 tracking-tight font-mono block">₹{{ today_gmv|floatformat:0 }}</span>
-        <span class="text-[10px] text-slate-400 mt-0.5 block">Gross today volume</span>
+        <span class="text-[1.75rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono block">₹{{ today_gmv|floatformat:0 }}</span>
+        <span class="text-[11px] text-slate-500 tracking-[0.01em] mt-1.5 block">Gross today volume</span>
       </div>
     </div>
 
     <!-- Total Platform Orders -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Platform Orders</span>
-        <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+    <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.04em]">Platform Orders</span>
+        <div class="w-8 h-8 rounded-xl bg-slate-100/90 text-slate-600 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
         </div>
       </div>
       <div class="mt-2.5">
-        <span class="text-2xl font-extrabold text-slate-900 tracking-tight font-mono block">{{ total_orders_count }}</span>
-        <span class="text-[10px] text-slate-400 mt-0.5 block">All-time count</span>
+        <span class="text-[1.75rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono block">{{ total_orders_count }}</span>
+        <span class="text-[11px] text-slate-500 tracking-[0.01em] mt-1.5 block">All-time count</span>
       </div>
     </div>
 
     <!-- All-Time GMV -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">All-Time GMV</span>
-        <div class="w-8 h-8 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+    <div class="plat-glass plat-glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.04em]">All-Time GMV</span>
+        <div class="w-8 h-8 rounded-xl bg-amber-50/90 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor"><use href="#i-chart"/></svg>
         </div>
       </div>
       <div class="mt-2.5">
-        <span class="text-2xl font-extrabold text-slate-900 tracking-tight font-mono block">₹{{ total_gmv|floatformat:0 }}</span>
-        <span class="text-[10px] text-slate-400 mt-0.5 block">Total processed</span>
+        <span class="text-[1.75rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono block">₹{{ total_gmv|floatformat:0 }}</span>
+        <span class="text-[11px] text-slate-500 tracking-[0.01em] mt-1.5 block">Total processed</span>
       </div>
     </div>
   </div>
 
-  <!-- Filter Toolbar -->
-  <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
-    <form method="get" class="flex flex-wrap items-center gap-3">
-      <!-- Restaurant Custom Dropdown -->
-      <div class="flex-1 min-w-[200px]" x-data="{
-          open: false,
-          selectedVal: '{{ selected_restaurant|default:'' }}',
-          selectedLabel: '{% for r in restaurants %}{% if selected_restaurant == r.id|stringformat:'s' %}{{ r.name|escapejs }}{% endif %}{% endfor %}' || 'All Restaurants'
-      }">
-        <div class="relative">
-          <input type="hidden" name="restaurant" :value="selectedVal">
-          <button type="button" 
-                  @click="open = !open" 
-                  @keydown.escape.window="open = false"
-                  class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 flex items-center justify-between hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-600 shadow-xs transition-all cursor-pointer">
-            <span class="truncate" x-text="selectedLabel"></span>
-            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
+  <!-- Unified Liquid Glass Order Stream Shell -->
+  <section class="plat-glass plat-enter plat-enter-2 rounded-3xl overflow-visible">
 
-          <div x-show="open" 
-               @click.outside="open = false" 
-               x-cloak 
-               x-transition:enter="transition ease-out duration-100" 
-               x-transition:enter-start="opacity-0 translate-y-1 scale-98" 
-               x-transition:enter-end="opacity-100 translate-y-0 scale-100" 
-               x-transition:leave="transition ease-in duration-75" 
-               x-transition:leave-start="opacity-100 translate-y-0 scale-100" 
-               x-transition:leave-end="opacity-0 translate-y-1 scale-98" 
-               class="absolute left-0 right-0 z-50 mt-1.5 bg-white rounded-xl border border-slate-200/90 shadow-xl py-1 max-h-60 overflow-y-auto">
-            <div @click="selectedVal = ''; selectedLabel = 'All Restaurants'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>All Restaurants</span>
-              <template x-if="!selectedVal">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
-            </div>
-            {% for r in restaurants %}
-            <div @click="selectedVal = '{{ r.id }}'; selectedLabel = '{{ r.name|escapejs }}'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="selectedVal == '{{ r.id }}' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>{{ r.name }}</span>
-              <template x-if="selectedVal == '{{ r.id }}'">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
+    <!-- Integrated Filter Toolbar -->
+    <div class="p-4 sm:px-6 sm:py-4 border-b border-slate-200/60 bg-white/35 rounded-t-3xl">
+      <form method="get" class="flex flex-wrap items-center gap-2.5">
+        <!-- Restaurant Custom Dropdown -->
+        <div class="flex-1 min-w-[200px]" x-data="{
+            open: false,
+            selectedVal: '{{ selected_restaurant|default:'' }}',
+            selectedLabel: '{% for r in restaurants %}{% if selected_restaurant == r.id|stringformat:'s' %}{{ r.name|escapejs }}{% endif %}{% endfor %}' || 'All Restaurants'
+        }">
+          <div class="relative">
+            <input type="hidden" name="restaurant" :value="selectedVal">
+            <button type="button" @click="open = !open" @keydown.escape.window="open = false"
+                    class="plat-btn w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white border border-slate-200/90 text-xs font-semibold text-slate-900 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-primary-600 shadow-2xs cursor-pointer">
+              <span class="truncate" x-text="selectedLabel"></span>
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-150 shrink-0 ml-2" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
 
-      <!-- Status Custom Dropdown -->
-      <div class="w-52" x-data="{
-          open: false,
-          selectedVal: '{{ selected_status|default:'' }}',
-          selectedLabel: '{% if selected_status == 'sent' %}Sent to WhatsApp{% elif selected_status == 'preparing' %}Preparing{% elif selected_status == 'completed' %}Completed{% elif selected_status == 'cancelled' %}Cancelled{% else %}All Statuses{% endif %}'
-      }">
-        <div class="relative">
-          <input type="hidden" name="status" :value="selectedVal">
-          <button type="button" 
-                  @click="open = !open" 
-                  @keydown.escape.window="open = false"
-                  class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 flex items-center justify-between hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-600 shadow-xs transition-all cursor-pointer">
-            <span class="truncate" x-text="selectedLabel"></span>
-            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-
-          <div x-show="open" 
-               @click.outside="open = false" 
-               x-cloak 
-               x-transition:enter="transition ease-out duration-100" 
-               x-transition:enter-start="opacity-0 translate-y-1 scale-98" 
-               x-transition:enter-end="opacity-100 translate-y-0 scale-100" 
-               x-transition:leave="transition ease-in duration-75" 
-               x-transition:leave-start="opacity-100 translate-y-0 scale-100" 
-               x-transition:leave-end="opacity-0 translate-y-1 scale-98" 
-               class="absolute left-0 right-0 z-50 mt-1.5 bg-white rounded-xl border border-slate-200/90 shadow-xl py-1 max-h-60 overflow-y-auto">
-            <div @click="selectedVal = ''; selectedLabel = 'All Statuses'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>All Statuses</span>
-              <template x-if="!selectedVal">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
-            </div>
-            <div @click="selectedVal = 'sent'; selectedLabel = 'Sent to WhatsApp'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="selectedVal == 'sent' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>Sent to WhatsApp</span>
-              <template x-if="selectedVal == 'sent'">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
-            </div>
-            <div @click="selectedVal = 'preparing'; selectedLabel = 'Preparing'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="selectedVal == 'preparing' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>Preparing</span>
-              <template x-if="selectedVal == 'preparing'">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
-            </div>
-            <div @click="selectedVal = 'completed'; selectedLabel = 'Completed'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="selectedVal == 'completed' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>Completed</span>
-              <template x-if="selectedVal == 'completed'">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
-            </div>
-            <div @click="selectedVal = 'cancelled'; selectedLabel = 'Cancelled'; open = false; $el.closest('form').submit()"
-                 class="px-3.5 py-2.5 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                 :class="selectedVal == 'cancelled' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
-              <span>Cancelled</span>
-              <template x-if="selectedVal == 'cancelled'">
-                <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </template>
+            <div x-show="open" @click.outside="open = false" x-cloak
+                 x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                 x-transition:leave="transition ease-out duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-xl py-1 max-h-60 overflow-y-auto origin-top">
+              <div @click="selectedVal = ''; selectedLabel = 'All Restaurants'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span>All Restaurants</span>
+                <template x-if="!selectedVal">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+              {% for r in restaurants %}
+              <div @click="selectedVal = '{{ r.id }}'; selectedLabel = '{{ r.name|escapejs }}'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == '{{ r.id }}' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span class="truncate">{{ r.name }}</span>
+                <template x-if="selectedVal == '{{ r.id }}'">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+              {% endfor %}
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Table Search -->
-      <div class="w-36">
-        <input type="text" name="table" value="{{ table_query }}" placeholder="Table #..."
-               class="w-full text-xs rounded-xl px-3.5 py-2.5 bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-600">
-      </div>
+        <!-- Status Custom Dropdown -->
+        <div class="w-full sm:w-48" x-data="{
+            open: false,
+            selectedVal: '{{ selected_status|default:'' }}',
+            selectedLabel: '{% if selected_status == 'sent' %}Sent to WhatsApp{% elif selected_status == 'preparing' %}Preparing{% elif selected_status == 'completed' %}Completed{% elif selected_status == 'cancelled' %}Cancelled{% else %}All Statuses{% endif %}'
+        }">
+          <div class="relative">
+            <input type="hidden" name="status" :value="selectedVal">
+            <button type="button" @click="open = !open" @keydown.escape.window="open = false"
+                    class="plat-btn w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white border border-slate-200/90 text-xs font-semibold text-slate-900 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-primary-600 shadow-2xs cursor-pointer">
+              <span class="truncate" x-text="selectedLabel"></span>
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-150 shrink-0 ml-2" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
 
-      <!-- Submit Filter -->
-      <button type="submit" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs cursor-pointer">
-        Apply Filters
-      </button>
+            <div x-show="open" @click.outside="open = false" x-cloak
+                 x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                 x-transition:leave="transition ease-out duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-xl py-1 max-h-60 overflow-y-auto origin-top">
+              <div @click="selectedVal = ''; selectedLabel = 'All Statuses'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span>All Statuses</span>
+                <template x-if="!selectedVal">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+              <div @click="selectedVal = 'sent'; selectedLabel = 'Sent to WhatsApp'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'sent' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span>Sent to WhatsApp</span>
+                <template x-if="selectedVal == 'sent'">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+              <div @click="selectedVal = 'preparing'; selectedLabel = 'Preparing'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'preparing' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span>Preparing</span>
+                <template x-if="selectedVal == 'preparing'">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+              <div @click="selectedVal = 'completed'; selectedLabel = 'Completed'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'completed' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span>Completed</span>
+                <template x-if="selectedVal == 'completed'">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+              <div @click="selectedVal = 'cancelled'; selectedLabel = 'Cancelled'; open = false; $el.closest('form').submit()"
+                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'cancelled' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                <span>Cancelled</span>
+                <template x-if="selectedVal == 'cancelled'">
+                  <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      {% if selected_restaurant or selected_status or table_query %}
-        <a href="{% url 'platform:live_orders' %}" class="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors ml-1">
-          Reset
-        </a>
-      {% endif %}
-    </form>
-  </div>
+        <!-- Table Search -->
+        <div class="w-32 sm:w-36">
+          <input type="text" name="table" value="{{ table_query }}" placeholder="Table #…"
+                 class="w-full min-h-[40px] text-base sm:text-xs rounded-xl px-3.5 py-2 bg-white/90 border border-slate-200/90 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#283891] focus:ring-2 focus:ring-[#283891]/20 transition-colors shadow-2xs">
+        </div>
 
-  <!-- Orders Table -->
-  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <!-- Submit Filter -->
+        <button type="submit" class="plat-btn min-h-[40px] px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs cursor-pointer">
+          Apply Filters
+        </button>
+
+        {% if selected_restaurant or selected_status or table_query %}
+          <a href="{% url 'platform:live_orders' %}" class="plat-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white/70">
+            Reset
+          </a>
+        {% endif %}
+      </form>
+    </div>
+
     {% if orders %}
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            <tr>
-              <th class="py-3.5 px-5">Time</th>
-              <th class="py-3.5 px-5">Restaurant</th>
-              <th class="py-3.5 px-5">Table</th>
-              <th class="py-3.5 px-5">Items Summary</th>
-              <th class="py-3.5 px-5 text-right">Amount</th>
-              <th class="py-3.5 px-5 text-center">Status</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700">
-            {% for order in orders %}
-              <tr class="hover:bg-slate-50/60 transition-colors">
-                
-                <!-- Time -->
-                <td class="py-4 px-5 whitespace-nowrap text-slate-400 font-mono text-[11px]">
-                  {{ order.created_at|date:"d M, H:i" }}
-                </td>
-
-                <!-- Restaurant -->
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <a href="{% url 'platform:restaurant_detail' pk=order.restaurant.pk %}" class="font-bold text-sm text-slate-900 hover:text-primary-700 hover:underline flex items-center space-x-2">
-                    <span class="w-6 h-6 rounded-md bg-primary-50 text-primary-700 flex items-center justify-center text-[10px] font-bold">
-                      {{ order.restaurant.name|slice:":1"|upper }}
-                    </span>
-                    <span>{{ order.restaurant.name }}</span>
-                  </a>
-                </td>
-
-                <!-- Table -->
-                <td class="py-4 px-5 whitespace-nowrap">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold font-mono bg-primary-50 text-primary-800 border border-primary-100">
-                    Table {{ order.table_number }}
-                  </span>
-                </td>
-
-                <!-- Items -->
-                <td class="py-4 px-5 max-w-xs sm:max-w-md">
-                  <p class="font-medium text-slate-800 truncate">
-                    {{ order.items_summary }}
-                  </p>
-                  {% if order.customer_note %}
-                    <p class="text-[11px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md inline-block mt-0.5">
-                      Note: "{{ order.customer_note }}"
-                    </p>
-                  {% endif %}
-                </td>
-
-                <!-- Amount -->
-                <td class="py-4 px-5 text-right whitespace-nowrap font-bold text-slate-900 font-mono text-sm">
-                  ₹{{ order.total_amount|floatformat:0 }}
-                </td>
-
-                <!-- Status -->
-                <td class="py-4 px-5 text-center whitespace-nowrap">
-                  {% if order.status == 'completed' %}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      Completed
-                    </span>
-                  {% elif order.status == 'preparing' %}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                      Preparing
-                    </span>
-                  {% elif order.status == 'cancelled' %}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                      Cancelled
-                    </span>
-                  {% else %}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                      Sent
-                    </span>
-                  {% endif %}
-                </td>
-
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+      <!-- Desktop Column Labels -->
+      <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-2.5 bg-slate-900/[0.025] border-b border-slate-200/60 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">
+        <div class="col-span-2">Time</div>
+        <div class="col-span-2">Restaurant</div>
+        <div class="col-span-1">Table</div>
+        <div class="col-span-4">Items Summary</div>
+        <div class="col-span-2 text-right">Amount</div>
+        <div class="col-span-1 text-right">Status</div>
       </div>
+
+      <!-- Order Stream Rows -->
+      <div class="divide-y divide-slate-200/60 {% if not page_obj.has_other_pages %}rounded-b-3xl overflow-hidden{% endif %}">
+        {% for order in orders %}
+          <article class="px-4 py-3.5 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center gap-4 hover:bg-white/55 transition-colors duration-150">
+
+            <!-- Time -->
+            <div class="lg:col-span-2 flex items-center justify-between lg:block">
+              <span class="text-slate-500 font-mono text-[11px] whitespace-nowrap">{{ order.created_at|date:"d M, H:i" }}</span>
+              <span class="lg:hidden font-bold font-mono text-sm text-slate-950">₹{{ order.total_amount|floatformat:0 }}</span>
+            </div>
+
+            <!-- Restaurant -->
+            <div class="lg:col-span-2 mt-1.5 lg:mt-0 min-w-0">
+              <a href="{% url 'platform:restaurant_detail' pk=order.restaurant.pk %}"
+                 class="font-semibold text-[0.84375rem] text-slate-900 hover:text-[#283891] transition-colors inline-flex items-center gap-2 max-w-full">
+                <span class="w-6 h-6 rounded-lg bg-white border border-slate-200/80 text-[#283891] flex items-center justify-center text-[10px] font-bold shrink-0 shadow-2xs">
+                  {{ order.restaurant.name|slice:":1"|upper }}
+                </span>
+                <span class="truncate">{{ order.restaurant.name }}</span>
+              </a>
+            </div>
+
+            <!-- Table -->
+            <div class="lg:col-span-1 mt-2 lg:mt-0">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold font-mono bg-[#eef1fa] text-[#283891] border border-[#283891]/15 whitespace-nowrap">
+                Table {{ order.table_number }}
+              </span>
+            </div>
+
+            <!-- Items Summary -->
+            <div class="lg:col-span-4 mt-2 lg:mt-0 min-w-0">
+              <p class="text-xs font-medium text-slate-800 truncate" title="{{ order.items_summary }}">
+                {{ order.items_summary }}
+              </p>
+              {% if order.customer_note %}
+                <p class="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/70 px-2 py-0.5 rounded-md inline-block mt-1">
+                  Note: "{{ order.customer_note }}"
+                </p>
+              {% endif %}
+            </div>
+
+            <!-- Amount (Desktop) -->
+            <div class="hidden lg:block lg:col-span-2 text-right font-bold text-slate-950 font-mono text-sm whitespace-nowrap">
+              ₹{{ order.total_amount|floatformat:0 }}
+            </div>
+
+            <!-- Status -->
+            <div class="lg:col-span-1 mt-2.5 lg:mt-0 flex lg:justify-end">
+              {% if order.status == 'completed' %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                  Completed
+                </span>
+              {% elif order.status == 'preparing' %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80">
+                  Preparing
+                </span>
+              {% elif order.status == 'cancelled' %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
+                  Cancelled
+                </span>
+              {% else %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  Sent
+                </span>
+              {% endif %}
+            </div>
+
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if page_obj.has_other_pages %}
+        <!-- Liquid Glass Pagination Footer -->
+        <div class="px-4 py-3.5 sm:px-6 border-t border-slate-200/60 bg-white/35 rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <p class="text-slate-600 font-medium">
+            Showing <span class="font-bold text-slate-900 font-mono">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span> of <span class="font-bold text-slate-900 font-mono">{{ page_obj.paginator.count }}</span> orders
+          </p>
+
+          <nav aria-label="Pagination" class="inline-flex items-center gap-1.5 self-start sm:self-auto">
+            {% if page_obj.has_previous %}
+              <a href="?page={{ page_obj.previous_page_number }}{% if selected_restaurant %}&restaurant={{ selected_restaurant|urlencode }}{% endif %}{% if selected_status %}&status={{ selected_status|urlencode }}{% endif %}{% if table_query %}&table={{ table_query|urlencode }}{% endif %}"
+                 class="plat-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-slate-200/90 text-slate-700 font-semibold shadow-2xs inline-flex items-center gap-1">
+                <span>&larr;</span>
+                <span>Prev</span>
+              </a>
+            {% else %}
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100/70 border border-slate-200/60 text-slate-400 font-semibold inline-flex items-center gap-1 cursor-not-allowed">
+                <span>&larr;</span>
+                <span>Prev</span>
+              </span>
+            {% endif %}
+
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900/[0.05] text-slate-700 font-mono font-semibold">
+              {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+              <a href="?page={{ page_obj.next_page_number }}{% if selected_restaurant %}&restaurant={{ selected_restaurant|urlencode }}{% endif %}{% if selected_status %}&status={{ selected_status|urlencode }}{% endif %}{% if table_query %}&table={{ table_query|urlencode }}{% endif %}"
+                 class="plat-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-slate-200/90 text-slate-700 font-semibold shadow-2xs inline-flex items-center gap-1">
+                <span>Next</span>
+                <span>&rarr;</span>
+              </a>
+            {% else %}
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100/70 border border-slate-200/60 text-slate-400 font-semibold inline-flex items-center gap-1 cursor-not-allowed">
+                <span>Next</span>
+                <span>&rarr;</span>
+              </span>
+            {% endif %}
+          </nav>
+        </div>
+      {% endif %}
     {% else %}
-      <div class="p-12 text-center space-y-2">
-        <p class="text-sm font-bold text-slate-800">No live orders found</p>
-        <p class="text-xs text-slate-400">No orders match the current filter selection or no orders have been recorded yet.</p>
+      <div class="p-14 text-center space-y-2 rounded-b-3xl">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor"><use href="#i-orders"/></svg>
+        </div>
+        <p class="text-sm font-semibold text-slate-900">No live orders found</p>
+        <p class="text-xs text-slate-500">No orders match the current filter selection or no orders have been recorded yet.</p>
       </div>
     {% endif %}
-  </div>
+  </section>
 
 </div>
 {% endblock %}

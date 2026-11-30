@@ -4,22 +4,22 @@
 {% block title %}Tables & QR Codes - {{ restaurant.name }}{% endblock %}
 
 {% block dashboard_content %}
-<div class="space-y-6" x-data="{ copiedTable: null, searchQuery: '' }">
+<div class="space-y-6 tabular-nums" x-data="{ copiedTable: null, searchQuery: '' }">
 
   <!-- Header with Stats & Print Sheet Action -->
-  <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="app-glass app-enter rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="flex items-center space-x-3">
       <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-xl font-bold text-slate-900 tracking-tight">Tables &amp; QR Codes</h1>
+          <h1 class="text-xl font-bold text-slate-950 tracking-[-0.02em]">Tables &amp; QR Codes</h1>
           <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/60 font-mono">
             {{ restaurant.number_of_tables }} Tables
           </span>
         </div>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-600">
           Direct URLs and high-resolution downloadable QR codes for each table stand.
         </p>
       </div>
@@ -27,7 +27,7 @@
 
     <div class="flex items-center space-x-2.5">
       <a href="{% url 'dashboard:table_print' %}" target="_blank"
-         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer">
+         class="app-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
         <span>Print Stand Sheets</span>
       </a>
@@ -35,7 +35,7 @@
   </div>
 
   <!-- Tables Data Table Container -->
-  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+  <div class="app-glass app-enter app-enter-1 rounded-3xl overflow-hidden">
     
     <!-- Table Toolbar with Live Search -->
     <div class="p-4 sm:px-6 sm:py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">

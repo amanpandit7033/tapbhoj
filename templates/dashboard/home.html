@@ -4,44 +4,44 @@
 {% block title %}Dashboard - {{ restaurant.name }}{% endblock %}
 
 {% block dashboard_content %}
-<div class="space-y-6">
+<div class="space-y-6 tabular-nums">
 
   <!-- Top Greeting & Action Header -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="app-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <div class="flex items-center gap-3">
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-[1.4rem] sm:text-2xl font-bold text-slate-950 tracking-[-0.02em] leading-[1.15]">
           Welcome, {{ restaurant.name }}!
         </h1>
         {% if restaurant.status == 'active' %}
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+          <span class="app-glass inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-emerald-700">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             Menu Active
           </span>
         {% else %}
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200/70">
+          <span class="app-glass inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-amber-700">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             Menu Paused
           </span>
         {% endif %}
       </div>
-      <p class="text-xs sm:text-sm text-slate-500 mt-1">
+      <p class="text-xs sm:text-[0.8125rem] text-slate-600 mt-1 leading-[1.45]">
         Real-time restaurant operations, active table ordering, and digital menu controls.
       </p>
     </div>
 
     <!-- Header Actions -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5">
       <!-- Toggle Menu Status -->
       <form method="post" action="{% url 'dashboard:toggle_status' %}">
         {% csrf_token %}
         {% if restaurant.status == 'active' %}
-          <button type="submit" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 transition-colors shadow-2xs cursor-pointer">
+          <button type="submit" class="app-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-700 bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 shadow-2xs cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-amber-500"></span>
             <span>Pause Menu</span>
           </button>
         {% else %}
-          <button type="submit" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 transition-colors shadow-2xs cursor-pointer">
+          <button type="submit" class="app-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200/80 shadow-2xs cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Activate Menu</span>
           </button>
@@ -49,7 +49,7 @@
       </form>
 
       <!-- Add Dish CTA -->
-      <a href="{% url 'dashboard:item_create' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 transition-all shadow-xs cursor-pointer">
+      <a href="{% url 'dashboard:item_create' %}" class="app-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 shadow-sm cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         <span>Add Dish</span>
       </a>
@@ -57,12 +57,12 @@
   </div>
 
   <!-- Row 1: Core Metric KPI Cards (4 Cards) -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="app-enter app-enter-1 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
     <!-- 1. Today's Orders -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
+    <div class="app-glass app-glass-interactive rounded-2xl p-5 flex flex-col justify-between">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Today's Orders</span>
-        <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+        <span class="text-[11px] font-bold uppercase tracking-[0.04em] text-slate-500">Today's Orders</span>
+        <div class="w-9 h-9 rounded-xl bg-blue-50/90 border border-blue-100 text-[#283891] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
           </svg>
@@ -70,40 +70,40 @@
       </div>
       <div class="mt-3">
         <div class="flex items-baseline gap-2">
-          <span class="text-2xl font-extrabold text-slate-900 tracking-tight font-mono block">
+          <span class="text-[1.75rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono block">
             {{ today_orders_count|default:0 }}
           </span>
           <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60 font-mono">
             ₹{{ today_sales|floatformat:0 }}
           </span>
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">Live table orders placed</span>
+        <span class="text-[11px] text-slate-500 mt-1.5 block">Live table orders placed</span>
       </div>
     </div>
 
     <!-- 2. Total Dishes -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
+    <div class="app-glass app-glass-interactive rounded-2xl p-5 flex flex-col justify-between">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Total Dishes</span>
-        <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+        <span class="text-[11px] font-bold uppercase tracking-[0.04em] text-slate-500">Total Dishes</span>
+        <div class="w-9 h-9 rounded-xl bg-emerald-50/90 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
           </svg>
         </div>
       </div>
       <div class="mt-3">
-        <span class="text-2xl font-extrabold text-slate-900 tracking-tight font-mono block">
+        <span class="text-[1.75rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono block">
           {{ total_items|default:0 }}
         </span>
-        <span class="text-[11px] text-slate-400 mt-1 block">Across {{ total_categories }} categories</span>
+        <span class="text-[11px] text-slate-500 mt-1.5 block">Across {{ total_categories }} categories</span>
       </div>
     </div>
 
     <!-- 3. Sold Out -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
+    <div class="app-glass app-glass-interactive rounded-2xl p-5 flex flex-col justify-between">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Sold Out Dishes</span>
-        <div class="w-9 h-9 rounded-xl {% if sold_out_items > 0 %}bg-amber-50 border border-amber-100 text-amber-600{% else %}bg-slate-50 border border-slate-200 text-slate-400{% endif %} flex items-center justify-center shrink-0">
+        <span class="text-[11px] font-bold uppercase tracking-[0.04em] text-slate-500">Sold Out Dishes</span>
+        <div class="w-9 h-9 rounded-xl {% if sold_out_items > 0 %}bg-amber-50/90 border border-amber-100 text-amber-600{% else %}bg-slate-100/80 border border-slate-200 text-slate-400{% endif %} flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
           </svg>
@@ -111,7 +111,7 @@
       </div>
       <div class="mt-3">
         <div class="flex items-baseline gap-2">
-          <span class="text-2xl font-extrabold {% if sold_out_items > 0 %}text-amber-600{% else %}text-slate-900{% endif %} tracking-tight font-mono">
+          <span class="text-[1.75rem] font-black {% if sold_out_items > 0 %}text-amber-600{% else %}text-slate-950{% endif %} tracking-[-0.03em] leading-none font-mono">
             {{ sold_out_items|default:0 }}
           </span>
           {% if sold_out_items > 0 %}
@@ -120,31 +120,31 @@
           </span>
           {% endif %}
         </div>
-        <span class="text-[11px] text-slate-400 mt-1 block">{% if sold_out_items > 0 %}Requires attention{% else %}All dishes available{% endif %}</span>
+        <span class="text-[11px] text-slate-500 mt-1.5 block">{% if sold_out_items > 0 %}Requires attention{% else %}All dishes available{% endif %}</span>
       </div>
     </div>
 
     <!-- 4. Tables & QR -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
+    <div class="app-glass app-glass-interactive rounded-2xl p-5 flex flex-col justify-between">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500">Active Tables</span>
-        <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+        <span class="text-[11px] font-bold uppercase tracking-[0.04em] text-slate-500">Active Tables</span>
+        <div class="w-9 h-9 rounded-xl bg-indigo-50/90 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
           </svg>
         </div>
       </div>
       <div class="mt-3">
-        <span class="text-2xl font-extrabold text-slate-900 tracking-tight font-mono block">
+        <span class="text-[1.75rem] font-black text-slate-950 tracking-[-0.03em] leading-none font-mono block">
           {{ number_of_tables|default:0 }}
         </span>
-        <span class="text-[11px] text-slate-400 mt-1 block">Ready for QR stand scans</span>
+        <span class="text-[11px] text-slate-500 mt-1.5 block">Ready for QR stand scans</span>
       </div>
     </div>
   </div>
 
   <!-- Recent Table Activity Table -->
-  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+  <div class="app-glass app-enter app-enter-2 rounded-3xl overflow-hidden">
     <div class="p-5 border-b border-slate-100 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>

@@ -52,34 +52,37 @@
 {% endblock %}
 
 {% block content %}
-<div class="min-h-screen bg-[#f4f6f9] flex flex-col justify-between items-center py-6 px-3 sm:px-4 selection:bg-emerald-100 selection:text-emerald-900">
+<div class="min-h-[100dvh] bg-[#f4f6f9] bg-[radial-gradient(640px_320px_at_15%_0%,rgba(26,201,191,0.09),transparent_70%),radial-gradient(560px_300px_at_88%_6%,rgba(40,56,145,0.09),transparent_70%)] flex flex-col justify-between items-center py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] px-3 sm:px-4 selection:bg-emerald-100 selection:text-emerald-900 tabular-nums">
 
   <!-- Top Brand Status Pill -->
-  <div class="w-full max-w-md flex items-center justify-center mb-4 px-2 print-hide">
-    <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 bg-white/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+  <div class="w-full max-w-md flex items-center justify-center mb-4 px-2 print-hide pub-enter">
+    <div class="pub-glass inline-flex items-center gap-2 text-[11px] font-semibold text-slate-600 px-3.5 py-1.5 rounded-full">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
       <span>100% Paperless e-Bill</span>
     </div>
   </div>
 
   <!-- Main Digital Receipt Card -->
-  <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/90 border border-slate-200/90 overflow-hidden receipt-container transition-all">
+  <div class="w-full max-w-md bg-white/92 backdrop-blur-xl rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] border border-white/90 overflow-hidden receipt-container pub-enter transition-all">
 
     <!-- Top Color Header Bar -->
-    <div class="h-2 w-full {% if order.payment_status == 'paid' %}bg-gradient-to-r from-emerald-400 via-teal-400 to-[#283891]{% elif order.payment_status == 'pending' %}bg-gradient-to-r from-amber-400 to-amber-500{% else %}bg-slate-300{% endif %}"></div>
+    <div class="h-1.5 w-full {% if order.payment_status == 'paid' %}bg-gradient-to-r from-[#1ac9bf] via-emerald-500 to-[#283891]{% elif order.payment_status == 'pending' %}bg-gradient-to-r from-amber-400 to-amber-500{% else %}bg-slate-300{% endif %}"></div>
 
     <!-- Receipt Header Section -->
-    <div class="pt-6 pb-5 px-6 text-center border-b border-slate-100 relative">
+    <div class="pt-6 pb-5 px-6 text-center relative">
       
       <!-- Payment Status Stamp / Checkmark -->
       <div class="mb-3">
         {% if order.payment_status == 'paid' %}
-          <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mx-auto shadow-md shadow-emerald-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
             </svg>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100/80 text-emerald-800 border border-emerald-300/60 font-mono mt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-mono mt-2.5">
             Payment Verified &bull; Paid
           </span>
         {% elif order.payment_status == 'pending' %}
@@ -124,41 +127,43 @@
     </div>
 
     <!-- Metadata Grid -->
-    <div class="p-5 bg-slate-50/70 border-b border-slate-100 grid grid-cols-2 gap-2.5 text-xs">
-      <div class="p-2.5 rounded-xl bg-white border border-slate-200/70 shadow-2xs">
-        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Dining Table</span>
-        <span class="text-sm font-extrabold text-slate-900 font-mono">Table {{ order.table_number }}</span>
-      </div>
-
-      <div class="p-2.5 rounded-xl bg-white border border-slate-200/70 shadow-2xs text-right">
-        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Receipt #</span>
-        <span class="text-sm font-extrabold text-primary-700 font-mono">#{{ order.id }}</span>
-      </div>
-
-      <div class="p-2.5 rounded-xl bg-white border border-slate-200/70 shadow-2xs">
-        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Date &amp; Time</span>
-        <span class="text-xs font-semibold text-slate-700 font-mono">{{ order.created_at|date:"d M Y, h:i A" }}</span>
-      </div>
-
-      <div class="p-2.5 rounded-xl bg-white border border-slate-200/70 shadow-2xs text-right">
-        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Payment Method</span>
-        <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">
-          {% if order.payment_method == 'upi_direct' or order.payment_method == 'upi' %}
-            Direct UPI
-          {% elif order.payment_method == 'counter_cash' or order.payment_method == 'cash' %}
-            Counter Cash
-          {% else %}
-            {{ order.payment_method|upper }}
-          {% endif %}
-        </span>
-      </div>
-
-      {% if order.upi_utr %}
-        <div class="col-span-2 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between">
-          <span class="text-[11px] font-bold text-emerald-800">UPI Ref / UTR:</span>
-          <span class="font-mono font-bold text-xs text-emerald-900 bg-white px-2 py-0.5 rounded border border-emerald-200 select-all">{{ order.upi_utr }}</span>
+    <div class="px-5 sm:px-6 pb-4">
+      <div class="p-4 rounded-2xl bg-slate-50/85 border border-slate-200/75 grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
+        <div>
+          <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Dining Table</span>
+          <span class="text-sm font-extrabold text-slate-900 font-mono">Table {{ order.table_number }}</span>
         </div>
-      {% endif %}
+
+        <div class="text-right">
+          <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Receipt #</span>
+          <span class="text-sm font-extrabold text-primary-700 font-mono">#{{ order.id }}</span>
+        </div>
+
+        <div class="pt-2.5 border-t border-slate-200/60">
+          <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Date &amp; Time</span>
+          <span class="text-xs font-semibold text-slate-700 font-mono">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+        </div>
+
+        <div class="pt-2.5 border-t border-slate-200/60 text-right">
+          <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-0.5 font-mono">Payment Method</span>
+          <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">
+            {% if order.payment_method == 'upi_direct' or order.payment_method == 'upi' %}
+              Direct UPI
+            {% elif order.payment_method == 'counter_cash' or order.payment_method == 'cash' %}
+              Counter Cash
+            {% else %}
+              {{ order.payment_method|upper }}
+            {% endif %}
+          </span>
+        </div>
+
+        {% if order.upi_utr %}
+          <div class="col-span-2 pt-2.5 border-t border-slate-200/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-800">UPI Ref / UTR</span>
+            <span class="font-mono font-bold text-xs text-emerald-900 bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 select-all">{{ order.upi_utr }}</span>
+          </div>
+        {% endif %}
+      </div>
     </div>
 
     <!-- Ordered Items Section -->
@@ -217,13 +222,13 @@
         {% endif %}
 
         <!-- Grand Total Card -->
-        <div class="mt-2 p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between relative overflow-hidden shadow-sm">
+        <div class="mt-3 p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-[#162044] to-slate-900 text-white flex items-center justify-between relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-10px_rgba(15,23,42,0.4)]">
           <div class="space-y-0.5">
-            <span class="text-xs uppercase font-extrabold tracking-wider text-slate-300 block font-mono">Total Amount</span>
+            <span class="text-[11px] uppercase font-extrabold tracking-wider text-slate-300 block font-mono">Total Amount</span>
             <span class="text-[10px] text-emerald-400 font-medium">100% Direct to Restaurant &bull; 0% Fee</span>
           </div>
           <div class="text-right">
-            <span class="text-2xl font-black font-mono text-emerald-400 block tracking-tight">
+            <span class="text-2xl font-black font-mono text-emerald-400 block tracking-[-0.025em] tabular-nums">
               ₹{{ order.total_amount|add:order.tip_amount|floatformat:0 }}
             </span>
           </div>
@@ -237,7 +242,7 @@
       <a href="{{ restaurant.google_review_url }}" 
          target="_blank" 
          rel="noopener"
-         class="group block p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-amber-100/60 to-amber-50 border border-amber-200 hover:border-amber-300 transition-all hover:shadow-xs">
+         class="pub-btn group block p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-amber-100/60 to-amber-50 border border-amber-200 hover:border-amber-300 transition-all hover:shadow-xs">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-white shadow-2xs border border-amber-200 flex items-center justify-center text-amber-500 text-lg shrink-0 group-hover:scale-105 transition-transform">
@@ -264,14 +269,14 @@
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" 
                 onclick="window.print()" 
-                class="min-h-[42px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer">
+                class="pub-btn min-h-[42px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer">
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
           <span>Save / Print</span>
         </button>
 
         <a href="https://wa.me/?text={{ 'Here is my bill from '|urlencode }}{{ restaurant.name|urlencode }}:%20{{ request.build_absolute_uri|urlencode }}" 
            target="_blank"
-           class="min-h-[42px] px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer">
+           class="pub-btn min-h-[42px] px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer">
           <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.288.043.088.072.189.014.305-.058.115-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.422-.101.827z"/>
           </svg>
