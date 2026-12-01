@@ -676,31 +676,31 @@ function openOrderItemsModal(orderId, tableNumber, totalAmount, customerNote) {
         : `<span class="w-3.5 h-3.5 rounded-sm border border-emerald-600 flex items-center justify-center shrink-0" title="Veg"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span></span>`;
 
       const imgHtml = it.photo
-        ? `<img src="${it.photo}" alt="${it.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0 shadow-2xs">`
-        : `<div class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+        ? `<img src="${it.photo}" alt="${it.name}" class="w-14 h-14 rounded-2xl object-cover ring-1 ring-black/5 shrink-0 shadow-2xs">`
+        : `<div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
            </div>`;
 
       return `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:bg-slate-50 transition-colors">
+        <div class="flex items-center justify-between gap-3 py-3 px-3.5 hover:bg-white/70 transition-colors">
           <div class="flex items-center gap-3 min-w-0">
             ${imgHtml}
             <div class="min-w-0 space-y-1">
               <div class="flex items-center gap-1.5">
                 ${vegDot}
-                <p class="text-sm font-bold text-slate-900 truncate">${it.name}</p>
+                <p class="text-sm font-bold text-slate-900 tracking-[-0.01em] truncate">${it.name}</p>
               </div>
-              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 tabular-nums">
                 <span class="font-mono">₹${price.toFixed(0)} each</span>
-                ${it.added_by ? `<span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-medium">by ${it.added_by}</span>` : ''}
+                ${it.added_by ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-800 font-semibold">by ${it.added_by}</span>` : ''}
               </div>
             </div>
           </div>
-          <div class="text-right shrink-0 space-y-1">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-primary-50 text-primary-800 border border-primary-200 font-mono text-xs font-extrabold">
+          <div class="text-right shrink-0 space-y-1 tabular-nums">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#283891]/10 text-[#283891] font-mono text-xs font-extrabold">
               &times; ${qty}
             </span>
-            <p class="text-xs font-bold font-mono text-slate-900">₹${subtotal}</p>
+            <p class="text-xs font-extrabold font-mono text-slate-900">₹${subtotal}</p>
           </div>
         </div>
       `;
@@ -729,43 +729,43 @@ document.addEventListener('keydown', function(e) {
 <!-- Order Items Visual Dialog Modal -->
 <div id="order-items-modal"
      onclick="if (event.target === this) closeOrderItemsModal()"
-     class="fixed inset-0 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+     class="fixed inset-0 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
      style="margin: 0; z-index: 9999;">
-  <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
+  <div class="w-full max-w-md bg-white/95 backdrop-blur-2xl rounded-3xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] border border-white/85 overflow-hidden flex flex-col max-h-[88dvh]">
     <!-- Modal Header -->
-    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+    <div class="px-5 py-4 border-b border-slate-900/[0.06] flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#283891] to-[#1ac9bf] text-white flex items-center justify-center shadow-sm shadow-[#283891]/20 shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
         </div>
         <div>
-          <h3 id="modal-order-title" class="text-sm font-extrabold text-slate-900 font-mono">Order #</h3>
-          <p id="modal-order-subtitle" class="text-[11px] text-slate-500 font-medium">0 dishes ordered</p>
+          <h3 id="modal-order-title" class="text-sm font-extrabold text-slate-900 tracking-[-0.015em] font-mono">Order #</h3>
+          <p id="modal-order-subtitle" class="text-[11px] text-slate-500 font-medium tabular-nums">0 dishes ordered</p>
         </div>
       </div>
-      <button type="button" onclick="closeOrderItemsModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      <button type="button" onclick="closeOrderItemsModal()" class="app-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
 
     <!-- Modal Body: Dish Cards -->
-    <div class="p-5 overflow-y-auto space-y-3 flex-1">
-      <div id="modal-order-items-list" class="space-y-2.5"></div>
+    <div class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1">
+      <div id="modal-order-items-list" class="rounded-2xl bg-slate-50/85 border border-slate-200/75 divide-y divide-slate-200/60 overflow-hidden"></div>
 
       <!-- Optional Customer Note -->
-      <div id="modal-order-note-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200/70 text-xs text-amber-900">
+      <div id="modal-order-note-box" class="hidden p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900">
         <span class="font-bold block text-[10px] uppercase tracking-wider text-amber-700 mb-0.5">Customer Note</span>
         <span id="modal-order-note-text" class="font-medium"></span>
       </div>
     </div>
 
     <!-- Modal Footer -->
-    <div class="px-5 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between">
+    <div class="px-5 py-4 border-t border-slate-900/[0.06] bg-white/80 backdrop-blur-xl flex items-center justify-between">
       <div>
         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Amount</span>
-        <span id="modal-order-total" class="text-lg font-extrabold font-mono text-slate-900">₹0</span>
+        <span id="modal-order-total" class="text-xl font-extrabold font-mono tracking-[-0.02em] tabular-nums text-slate-900">₹0</span>
       </div>
-      <button type="button" onclick="closeOrderItemsModal()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer">
+      <button type="button" onclick="closeOrderItemsModal()" class="app-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 hover:opacity-95 text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
         Close
       </button>
     </div>

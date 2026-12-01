@@ -3,61 +3,76 @@
 {% block title %}{% if is_edit %}Edit Category{% else %}Add Category{% endif %} - {{ restaurant.name }}{% endblock %}
 
 {% block dashboard_content %}
-<div class="max-w-xl mx-auto space-y-6 app-enter">
+<div class="max-w-xl mx-auto space-y-5 app-enter">
   
-  <div class="border-b border-slate-200/80 pb-4 flex items-center justify-between">
-    <div>
-      <h1 class="text-xl font-bold text-slate-900 tracking-[-0.02em]">
-        {% if is_edit %}Edit Category{% else %}Add Category{% endif %}
-      </h1>
-      <p class="text-xs text-slate-500 mt-0.5">Food categories group related items on your public menu.</p>
+  <!-- Header Card -->
+  <div class="app-glass rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5 min-w-0">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#283891] to-[#1ac9bf] text-white flex items-center justify-center shadow-sm shadow-[#283891]/20 shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-[-0.02em] truncate">
+          {% if is_edit %}Edit Category{% else %}Add Category{% endif %}
+        </h1>
+        <p class="text-xs text-slate-500 mt-0.5 truncate">Food categories group related items on your public menu.</p>
+      </div>
     </div>
-    <a href="{% url 'dashboard:menu' %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-      <span>Back to Menu</span>
+    <a href="{% url 'dashboard:menu' %}" class="app-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200/90 bg-white/90 hover:bg-white text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors shrink-0 shadow-2xs">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      <span>Back</span>
     </a>
   </div>
 
-  <form method="post" class="app-glass rounded-2xl p-6 sm:p-7 space-y-5">
+  <form method="post" class="app-glass rounded-2xl p-5 sm:p-6 space-y-4">
     {% csrf_token %}
 
-    <div class="space-y-1.5">
-      <label for="{{ form.name.id_for_label }}" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-        Category Name <span class="text-red-500">*</span>
-      </label>
-      {{ form.name }}
-      {% if form.name.errors %}
-        <p class="text-xs text-red-500">{{ form.name.errors.0 }}</p>
-      {% endif %}
+    <div class="flex items-center gap-2 pb-2.5 border-b border-slate-200/60">
+      <span class="w-1.5 h-4 rounded-full bg-gradient-to-b from-[#283891] to-[#1ac9bf]"></span>
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Category Details</h2>
     </div>
 
     <div class="space-y-1.5">
-      <label for="{{ form.position.id_for_label }}" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+      <label for="{{ form.name.id_for_label }}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        Category Name <span class="text-rose-500">*</span>
+      </label>
+      {{ form.name }}
+      {% if form.name.errors %}
+        <p class="text-xs text-rose-500">{{ form.name.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div class="space-y-1.5 tabular-nums">
+      <label for="{{ form.position.id_for_label }}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
         Display Order
       </label>
       {{ form.position }}
       <p class="text-[11px] text-slate-400">Lower numbers appear first on the menu (e.g. 1 for Starters, 2 for Mains).</p>
       {% if form.position.errors %}
-        <p class="text-xs text-red-500">{{ form.position.errors.0 }}</p>
+        <p class="text-xs text-rose-500">{{ form.position.errors.0 }}</p>
       {% endif %}
     </div>
 
-    <div class="flex items-center space-x-2 pt-2">
+    <label for="{{ form.is_visible.id_for_label }}" class="p-3.5 rounded-2xl bg-slate-50/85 border border-slate-200/80 hover:border-slate-300/80 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+      <div>
+        <span class="text-xs font-bold text-slate-900 block">Visible on public menu</span>
+        <span class="text-[11px] text-slate-500">Uncheck to temporarily hide this entire category from diners</span>
+      </div>
       {{ form.is_visible }}
-      <label for="{{ form.is_visible.id_for_label }}" class="text-xs font-semibold text-slate-800 cursor-pointer">
-        Visible on public menu
-      </label>
-    </div>
+    </label>
 
-    <div class="pt-4 border-t border-slate-100 flex items-center justify-end space-x-3">
-      <a href="{% url 'dashboard:menu' %}" class="app-btn min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors flex items-center shadow-xs">
+    <div class="pt-4 border-t border-slate-200/60 flex items-center justify-end space-x-3">
+      <a href="{% url 'dashboard:menu' %}" class="app-btn min-h-[42px] px-5 py-2.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-white text-xs font-semibold text-slate-600 transition-colors flex items-center shadow-2xs">
         Cancel
       </a>
       <button 
         type="submit" 
-        class="app-btn min-h-[40px] px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs shadow-xs transition-all cursor-pointer"
+        class="app-btn inline-flex items-center gap-2 min-h-[42px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#283891] to-[#1f2c73] hover:opacity-95 text-white font-bold text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_-8px_rgba(40,56,145,0.4)] transition-all cursor-pointer"
       >
-        {% if is_edit %}Save Changes{% else %}Add Category{% endif %}
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span>{% if is_edit %}Save Changes{% else %}Add Category{% endif %}</span>
       </button>
     </div>
 

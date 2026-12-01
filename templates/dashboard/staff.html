@@ -162,14 +162,32 @@
   <div x-show="addModalOpen"
        x-cloak
        @keydown.escape.window="addModalOpen = false"
-       class="fixed inset-0 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+       x-transition:enter="transition ease-out duration-200"
+       x-transition:enter-start="opacity-0"
+       x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-out duration-150"
+       x-transition:leave-start="opacity-100"
+       x-transition:leave-end="opacity-0"
+       class="fixed inset-0 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
        style="margin: 0; z-index: 9999;">
     <div @click.away="addModalOpen = false"
-         class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-        <h3 class="text-sm font-extrabold text-slate-900">Add New Staff Member</h3>
-        <button type="button" @click="addModalOpen = false" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+         x-show="addModalOpen"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+         x-transition:leave="transition ease-out duration-150"
+         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+         x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+         class="w-full max-w-md bg-white/95 backdrop-blur-2xl rounded-3xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] border border-white/85 overflow-hidden transform">
+      <div class="px-6 py-4 border-b border-slate-900/[0.06] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#283891] to-[#1ac9bf] text-white flex items-center justify-center shadow-sm shadow-[#283891]/20 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900 tracking-[-0.015em]">Add New Staff Member</h3>
+        </div>
+        <button type="button" @click="addModalOpen = false" class="app-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -227,13 +245,13 @@
           </div>
         </div>
 
-        <div class="pt-2 flex items-center justify-end gap-2">
+        <div class="pt-3 border-t border-slate-200/60 flex items-center justify-end gap-2.5">
           <button type="button" @click="addModalOpen = false"
-                  class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                  class="app-btn min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
             Cancel
           </button>
           <button type="submit"
-                  class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+                  class="app-btn min-h-[40px] px-5 py-2 rounded-xl bg-gradient-to-r from-[#283891] to-[#1f2c73] hover:opacity-95 text-white text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_-6px_rgba(40,56,145,0.4)] cursor-pointer">
             Save Staff
           </button>
         </div>

@@ -95,10 +95,41 @@
   <section class="plat-glass plat-enter plat-enter-2 rounded-3xl overflow-visible">
 
     <!-- Integrated Filter Toolbar -->
-    <div class="p-4 sm:px-6 sm:py-4 border-b border-slate-200/60 bg-white/35 rounded-t-3xl">
+    <div class="p-4 sm:px-6 sm:py-4 border-b border-slate-200/60 bg-white/40 rounded-t-3xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-gradient-to-b from-[#283891] to-[#1ac9bf]"></span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Order Stream Monitor</h2>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-[10px] font-bold text-emerald-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live</span>
+          </span>
+        </div>
+
+        <!-- Quick Status Filter Chips -->
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <a href="?{% if selected_restaurant %}restaurant={{ selected_restaurant|urlencode }}&{% endif %}{% if table_query %}table={{ table_query|urlencode }}{% endif %}"
+             class="plat-btn px-2.5 py-1 rounded-full font-semibold transition-colors {% if not selected_status %}bg-[#283891] text-white shadow-2xs{% else %}bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80{% endif %}">
+            All
+          </a>
+          <a href="?status=sent{% if selected_restaurant %}&restaurant={{ selected_restaurant|urlencode }}{% endif %}{% if table_query %}&table={{ table_query|urlencode }}{% endif %}"
+             class="plat-btn px-2.5 py-1 rounded-full font-semibold transition-colors {% if selected_status == 'sent' %}bg-amber-500 text-white shadow-2xs{% else %}bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80{% endif %}">
+            Sent
+          </a>
+          <a href="?status=preparing{% if selected_restaurant %}&restaurant={{ selected_restaurant|urlencode }}{% endif %}{% if table_query %}&table={{ table_query|urlencode }}{% endif %}"
+             class="plat-btn px-2.5 py-1 rounded-full font-semibold transition-colors {% if selected_status == 'preparing' %}bg-blue-600 text-white shadow-2xs{% else %}bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80{% endif %}">
+            Preparing
+          </a>
+          <a href="?status=completed{% if selected_restaurant %}&restaurant={{ selected_restaurant|urlencode }}{% endif %}{% if table_query %}&table={{ table_query|urlencode }}{% endif %}"
+             class="plat-btn px-2.5 py-1 rounded-full font-semibold transition-colors {% if selected_status == 'completed' %}bg-emerald-600 text-white shadow-2xs{% else %}bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80{% endif %}">
+            Completed
+          </a>
+        </div>
+      </div>
+
       <form method="get" class="flex flex-wrap items-center gap-2.5">
         <!-- Restaurant Custom Dropdown -->
-        <div class="flex-1 min-w-[200px]" x-data="{
+        <div class="w-full sm:w-64 lg:flex-1 lg:max-w-xs" x-data="{
             open: false,
             selectedVal: '{{ selected_restaurant|default:'' }}',
             selectedLabel: '{% for r in restaurants %}{% if selected_restaurant == r.id|stringformat:'s' %}{{ r.name|escapejs }}{% endif %}{% endfor %}' || 'All Restaurants'
@@ -116,10 +147,10 @@
             <div x-show="open" @click.outside="open = false" x-cloak
                  x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                  x-transition:leave="transition ease-out duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-xl py-1 max-h-60 overflow-y-auto origin-top">
+                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-2xl py-1.5 max-h-60 overflow-y-auto origin-top">
               <div @click="selectedVal = ''; selectedLabel = 'All Restaurants'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span>All Restaurants</span>
                 <template x-if="!selectedVal">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -127,8 +158,8 @@
               </div>
               {% for r in restaurants %}
               <div @click="selectedVal = '{{ r.id }}'; selectedLabel = '{{ r.name|escapejs }}'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="selectedVal == '{{ r.id }}' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == '{{ r.id }}' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span class="truncate">{{ r.name }}</span>
                 <template x-if="selectedVal == '{{ r.id }}'">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -140,7 +171,7 @@
         </div>
 
         <!-- Status Custom Dropdown -->
-        <div class="w-full sm:w-48" x-data="{
+        <div class="w-full sm:w-44" x-data="{
             open: false,
             selectedVal: '{{ selected_status|default:'' }}',
             selectedLabel: '{% if selected_status == 'sent' %}Sent to WhatsApp{% elif selected_status == 'preparing' %}Preparing{% elif selected_status == 'completed' %}Completed{% elif selected_status == 'cancelled' %}Cancelled{% else %}All Statuses{% endif %}'
@@ -158,42 +189,42 @@
             <div x-show="open" @click.outside="open = false" x-cloak
                  x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                  x-transition:leave="transition ease-out duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-xl py-1 max-h-60 overflow-y-auto origin-top">
+                 class="plat-popover absolute left-0 right-0 z-50 mt-1.5 rounded-2xl py-1.5 max-h-60 overflow-y-auto origin-top">
               <div @click="selectedVal = ''; selectedLabel = 'All Statuses'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="!selectedVal ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span>All Statuses</span>
                 <template x-if="!selectedVal">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </template>
               </div>
               <div @click="selectedVal = 'sent'; selectedLabel = 'Sent to WhatsApp'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="selectedVal == 'sent' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'sent' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span>Sent to WhatsApp</span>
                 <template x-if="selectedVal == 'sent'">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </template>
               </div>
               <div @click="selectedVal = 'preparing'; selectedLabel = 'Preparing'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="selectedVal == 'preparing' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'preparing' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span>Preparing</span>
                 <template x-if="selectedVal == 'preparing'">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </template>
               </div>
               <div @click="selectedVal = 'completed'; selectedLabel = 'Completed'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="selectedVal == 'completed' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'completed' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span>Completed</span>
                 <template x-if="selectedVal == 'completed'">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </template>
               </div>
               <div @click="selectedVal = 'cancelled'; selectedLabel = 'Cancelled'; open = false; $el.closest('form').submit()"
-                   class="px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors"
-                   :class="selectedVal == 'cancelled' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'">
+                   class="mx-1.5 px-3 py-2 rounded-xl text-xs flex items-center justify-between cursor-pointer transition-colors"
+                   :class="selectedVal == 'cancelled' ? 'bg-primary-50 text-primary-700 font-bold' : 'text-slate-700 hover:bg-slate-100/70 hover:text-slate-900'">
                 <span>Cancelled</span>
                 <template x-if="selectedVal == 'cancelled'">
                   <svg class="w-3.5 h-3.5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -204,18 +235,19 @@
         </div>
 
         <!-- Table Search -->
-        <div class="w-32 sm:w-36">
-          <input type="text" name="table" value="{{ table_query }}" placeholder="Table #…"
-                 class="w-full min-h-[40px] text-base sm:text-xs rounded-xl px-3.5 py-2 bg-white/90 border border-slate-200/90 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#283891] focus:ring-2 focus:ring-[#283891]/20 transition-colors shadow-2xs">
+        <div class="relative w-36 sm:w-40">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-400 pointer-events-none">#</span>
+          <input type="text" name="table" value="{{ table_query }}" placeholder="Table…"
+                 class="w-full min-h-[40px] text-base sm:text-xs rounded-xl pl-7 pr-3 py-2 bg-white/90 border border-slate-200/90 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#283891] focus:ring-2 focus:ring-[#283891]/20 transition-colors shadow-2xs">
         </div>
 
         <!-- Submit Filter -->
-        <button type="submit" class="plat-btn min-h-[40px] px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs cursor-pointer">
+        <button type="submit" class="plat-btn min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#283891] to-[#1f2c73] hover:opacity-95 text-white text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_-4px_rgba(40,56,145,0.4)] cursor-pointer">
           Apply Filters
         </button>
 
         {% if selected_restaurant or selected_status or table_query %}
-          <a href="{% url 'platform:live_orders' %}" class="plat-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white/70">
+          <a href="{% url 'platform:live_orders' %}" class="plat-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-950 bg-white/70 hover:bg-white border border-slate-200/70">
             Reset
           </a>
         {% endif %}
@@ -225,30 +257,33 @@
     {% if orders %}
       <!-- Desktop Column Labels -->
       <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-2.5 bg-slate-900/[0.025] border-b border-slate-200/60 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">
-        <div class="col-span-2">Time</div>
+        <div class="col-span-2">Order &amp; Time</div>
         <div class="col-span-2">Restaurant</div>
         <div class="col-span-1">Table</div>
         <div class="col-span-4">Items Summary</div>
-        <div class="col-span-2 text-right">Amount</div>
-        <div class="col-span-1 text-right">Status</div>
+        <div class="col-span-1 text-right">Amount</div>
+        <div class="col-span-2 text-right">Status</div>
       </div>
 
       <!-- Order Stream Rows -->
-      <div class="divide-y divide-slate-200/60 {% if not page_obj.has_other_pages %}rounded-b-3xl overflow-hidden{% endif %}">
+      <div class="divide-y divide-slate-200/60 tabular-nums {% if not page_obj.has_other_pages %}rounded-b-3xl overflow-hidden{% endif %}">
         {% for order in orders %}
-          <article class="px-4 py-3.5 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center gap-4 hover:bg-white/55 transition-colors duration-150">
+          <article class="px-4 py-3.5 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center gap-4 hover:bg-white/60 transition-colors duration-150">
 
-            <!-- Time -->
+            <!-- Order # & Time -->
             <div class="lg:col-span-2 flex items-center justify-between lg:block">
-              <span class="text-slate-500 font-mono text-[11px] whitespace-nowrap">{{ order.created_at|date:"d M, H:i" }}</span>
-              <span class="lg:hidden font-bold font-mono text-sm text-slate-950">₹{{ order.total_amount|floatformat:0 }}</span>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded-md bg-slate-900/[0.05] text-slate-700 font-mono text-[10px] font-bold">#{{ order.id }}</span>
+                <span class="text-slate-500 font-mono text-[11px] whitespace-nowrap">{{ order.created_at|date:"d M, H:i" }}</span>
+              </div>
+              <span class="lg:hidden font-extrabold font-mono text-sm text-slate-950">₹{{ order.total_amount|floatformat:0 }}</span>
             </div>
 
             <!-- Restaurant -->
             <div class="lg:col-span-2 mt-1.5 lg:mt-0 min-w-0">
               <a href="{% url 'platform:restaurant_detail' pk=order.restaurant.pk %}"
-                 class="font-semibold text-[0.84375rem] text-slate-900 hover:text-[#283891] transition-colors inline-flex items-center gap-2 max-w-full">
-                <span class="w-6 h-6 rounded-lg bg-white border border-slate-200/80 text-[#283891] flex items-center justify-center text-[10px] font-bold shrink-0 shadow-2xs">
+                 class="group font-semibold text-[0.84375rem] text-slate-900 hover:text-[#283891] transition-colors inline-flex items-center gap-2 max-w-full">
+                <span class="w-6 h-6 rounded-lg bg-[#eef1fa] border border-[#283891]/15 text-[#283891] flex items-center justify-center text-[10px] font-extrabold shrink-0">
                   {{ order.restaurant.name|slice:":1"|upper }}
                 </span>
                 <span class="truncate">{{ order.restaurant.name }}</span>
@@ -263,39 +298,54 @@
             </div>
 
             <!-- Items Summary -->
-            <div class="lg:col-span-4 mt-2 lg:mt-0 min-w-0">
-              <p class="text-xs font-medium text-slate-800 truncate" title="{{ order.items_summary }}">
-                {{ order.items_summary }}
-              </p>
+            <div class="lg:col-span-4 mt-2 lg:mt-0 min-w-0 flex flex-wrap items-center gap-2">
+              {{ order.enriched_items|json_script:order.items_script_id }}
+              <button type="button"
+                      onclick="openPlatformOrderItemsModal('{{ order.id }}', '{{ order.restaurant.name|escapejs }}', '{{ order.table_number|escapejs }}', '{{ order.total_amount|floatformat:0 }}', '{{ order.customer_note|default:""|escapejs }}')"
+                      class="plat-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-slate-200/90 text-xs font-semibold text-slate-700 hover:text-[#283891] shadow-2xs transition-all cursor-pointer"
+                      title="View ordered dishes, images &amp; quantities">
+                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                <span>View Items</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-[#eef1fa] text-[#283891] font-mono text-[10px] font-extrabold tabular-nums">
+                  {{ order.items_count|default:0 }}
+                </span>
+              </button>
               {% if order.customer_note %}
-                <p class="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/70 px-2 py-0.5 rounded-md inline-block mt-1">
-                  Note: "{{ order.customer_note }}"
-                </p>
+                <span class="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/70 px-2 py-0.5 rounded-full font-medium truncate max-w-[180px]" title="{{ order.customer_note }}">
+                  Note
+                </span>
               {% endif %}
             </div>
 
             <!-- Amount (Desktop) -->
-            <div class="hidden lg:block lg:col-span-2 text-right font-bold text-slate-950 font-mono text-sm whitespace-nowrap">
+            <div class="hidden lg:block lg:col-span-1 text-right font-extrabold text-slate-950 font-mono text-sm whitespace-nowrap">
               ₹{{ order.total_amount|floatformat:0 }}
             </div>
 
             <!-- Status -->
-            <div class="lg:col-span-1 mt-2.5 lg:mt-0 flex lg:justify-end">
+            <div class="lg:col-span-2 mt-2.5 lg:mt-0 flex lg:justify-end">
               {% if order.status == 'completed' %}
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                  Completed
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Completed</span>
                 </span>
               {% elif order.status == 'preparing' %}
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80">
-                  Preparing
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                  <span>Preparing</span>
                 </span>
               {% elif order.status == 'cancelled' %}
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
-                  Cancelled
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                  <span>Cancelled</span>
                 </span>
               {% else %}
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80">
-                  Sent
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  <span>Sent</span>
                 </span>
               {% endif %}
             </div>
@@ -356,4 +406,135 @@
   </section>
 
 </div>
+
+<!-- Order Items Visual Dialog Modal -->
+<div id="plat-order-items-modal"
+     onclick="if (event.target === this) closePlatformOrderItemsModal()"
+     class="fixed inset-0 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+     style="margin: 0; z-index: 9999;">
+  <div class="w-full max-w-md bg-white/95 backdrop-blur-2xl rounded-3xl shadow-[0_24px_60px_-15px_rgba(15,23,42,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] border border-white/85 overflow-hidden flex flex-col max-h-[88dvh]">
+    <!-- Modal Header -->
+    <div class="px-5 py-4 border-b border-slate-900/[0.06] flex items-center justify-between">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#283891] to-[#1ac9bf] text-white flex items-center justify-center shadow-sm shadow-[#283891]/20 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h3 id="plat-modal-order-title" class="text-sm font-extrabold text-slate-900 tracking-[-0.015em] font-mono truncate">Order #</h3>
+          <p id="plat-modal-order-subtitle" class="text-[11px] text-slate-500 font-medium tabular-nums truncate">0 dishes ordered</p>
+        </div>
+      </div>
+      <button type="button" onclick="closePlatformOrderItemsModal()" class="plat-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Modal Body: Dish Cards -->
+    <div class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1">
+      <div id="plat-modal-order-items-list" class="rounded-2xl bg-slate-50/85 border border-slate-200/75 divide-y divide-slate-200/60 overflow-hidden"></div>
+
+      <!-- Optional Customer Note -->
+      <div id="plat-modal-order-note-box" class="hidden p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900">
+        <span class="font-bold block text-[10px] uppercase tracking-wider text-amber-700 mb-0.5">Customer Note</span>
+        <span id="plat-modal-order-note-text" class="font-medium"></span>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-5 py-4 border-t border-slate-900/[0.06] bg-white/80 backdrop-blur-xl flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Amount</span>
+        <span id="plat-modal-order-total" class="text-xl font-extrabold font-mono tracking-[-0.02em] tabular-nums text-slate-900">₹0</span>
+      </div>
+      <button type="button" onclick="closePlatformOrderItemsModal()" class="plat-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 hover:opacity-95 text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openPlatformOrderItemsModal(orderId, restaurantName, tableNumber, totalAmount, customerNote) {
+  let items = [];
+  const dataEl = document.getElementById(`plat-order-items-${orderId}`);
+  if (dataEl) {
+    try { items = JSON.parse(dataEl.textContent); } catch(e) {}
+  }
+
+  document.getElementById('plat-modal-order-title').textContent = `Order #${orderId} • Table ${tableNumber}`;
+  const totalQty = items.reduce((sum, it) => sum + (parseInt(it.quantity, 10) || 1), 0);
+  document.getElementById('plat-modal-order-subtitle').textContent = `${restaurantName} • ${totalQty} dish${totalQty === 1 ? '' : 'es'} ordered`;
+  document.getElementById('plat-modal-order-total').textContent = `₹${totalAmount}`;
+
+  const noteBox = document.getElementById('plat-modal-order-note-box');
+  const noteText = document.getElementById('plat-modal-order-note-text');
+  if (customerNote && customerNote.trim() !== '') {
+    noteText.textContent = `"${customerNote}"`;
+    noteBox.classList.remove('hidden');
+  } else {
+    noteBox.classList.add('hidden');
+  }
+
+  const listEl = document.getElementById('plat-modal-order-items-list');
+  if (!items.length) {
+    listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No item details available.</p>`;
+  } else {
+    listEl.innerHTML = items.map(it => {
+      const qty = parseInt(it.quantity, 10) || 1;
+      const price = Number(it.price || 0);
+      const subtotal = Number(it.item_total || (price * qty)).toFixed(0);
+      const vegDot = it.is_veg === false
+        ? `<span class="w-3.5 h-3.5 rounded-sm border border-rose-600 flex items-center justify-center shrink-0" title="Non-Veg"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span></span>`
+        : `<span class="w-3.5 h-3.5 rounded-sm border border-emerald-600 flex items-center justify-center shrink-0" title="Veg"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span></span>`;
+
+      const imgHtml = it.photo
+        ? `<img src="${it.photo}" alt="${it.name}" class="w-14 h-14 rounded-2xl object-cover ring-1 ring-black/5 shrink-0 shadow-2xs">`
+        : `<div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+           </div>`;
+
+      return `
+        <div class="flex items-center justify-between gap-3 py-3 px-3.5 hover:bg-white/70 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            ${imgHtml}
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5">
+                ${vegDot}
+                <p class="text-sm font-bold text-slate-900 tracking-[-0.01em] truncate">${it.name}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 tabular-nums">
+                <span class="font-mono">₹${price.toFixed(0)} each</span>
+                ${it.added_by ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-800 font-semibold">by ${it.added_by}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="text-right shrink-0 space-y-1 tabular-nums">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#283891]/10 text-[#283891] font-mono text-xs font-extrabold">
+              &times; ${qty}
+            </span>
+            <p class="text-xs font-extrabold font-mono text-slate-900">₹${subtotal}</p>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const modal = document.getElementById('plat-order-items-modal');
+  if (modal.parentElement !== document.body) {
+    document.body.appendChild(modal);
+  }
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closePlatformOrderItemsModal() {
+  const modal = document.getElementById('plat-order-items-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closePlatformOrderItemsModal();
+});
+</script>
 {% endblock %}

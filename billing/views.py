@@ -441,6 +441,33 @@ def platform_live_orders(request):
     paginator = Paginator(orders_qs, 10)
     page_obj = paginator.get_page(request.GET.get('page'))
 
+    # Enrich current page's order items with MenuItem photos in a single batch query
+    item_ids = {
+        it.get('id')
+        for o in page_obj.object_list
+        for it in (o.items_json or [])
+        if it.get('id')
+    }
+    photo_map = {}
+    if item_ids:
+        for mi in MenuItem.objects.filter(id__in=item_ids).only('id', 'photo'):
+            if mi.photo:
+                photo_map[mi.id] = mi.photo.url
+
+    for o in page_obj.object_list:
+        enriched = []
+        total_qty = 0
+        for it in (o.items_json or []):
+            qty = int(it.get('quantity') or 1)
+            total_qty += qty
+            item_copy = dict(it)
+            if not item_copy.get('photo'):
+                item_copy['photo'] = photo_map.get(it.get('id'), '')
+            enriched.append(item_copy)
+        o.enriched_items = enriched
+        o.items_count = total_qty
+        o.items_script_id = f"plat-order-items-{o.id}"
+
     return render(request, 'platform/live_orders.html', {
         'orders': page_obj,
         'page_obj': page_obj,
