@@ -1,6 +1,7 @@
 import re
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 
 
 def validate_whatsapp_number(value):
@@ -85,3 +86,36 @@ class Restaurant(models.Model):
             self.whatsapp_number = re.sub(r'[\s\+\-\(\)]', '', self.whatsapp_number)
         if self.upi_id:
             self.upi_id = self.upi_id.strip()
+
+
+class Expense(models.Model):
+    CATEGORY_CHOICES = [
+        ('ingredients', 'Ingredients & Groceries'),
+        ('utilities', 'Rent & Utilities'),
+        ('salaries', 'Staff & Wages'),
+        ('packaging', 'Packaging & Supplies'),
+        ('maintenance', 'Maintenance & Repairs'),
+        ('marketing', 'Marketing & Other'),
+    ]
+
+    PAYMENT_METHOD_CHOICES = [
+        ('cash', 'Cash'),
+        ('upi', 'UPI'),
+        ('bank', 'Bank / Card'),
+    ]
+
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name='expenses')
+    title = models.CharField(max_length=150)
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default='ingredients', db_index=True)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_method = models.CharField(max_length=20, choices=PAYMENT_METHOD_CHOICES, default='cash')
+    expense_date = models.DateField(default=timezone.localdate, db_index=True)
+    notes = models.CharField(max_length=255, blank=True)
+    recorded_by = models.CharField(max_length=150, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-expense_date', '-created_at']
+
+    def __str__(self):
+        return f"{self.title} (₹{self.amount}) - {self.restaurant.name}"

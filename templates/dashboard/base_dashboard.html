@@ -125,6 +125,16 @@
             </a>
             {% endif %}
 
+            <!-- Store Expenses -->
+            {% if request.staff_role == 'owner' or request.staff_role == 'manager' %}
+            <a href="{% url 'dashboard:expenses' %}" title="Expenses" class="nl{% if 'expense' in request.resolver_match.url_name %} on{% endif %}">
+                <svg class="ic shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+                </svg>
+                <span class="nav-text truncate">Expenses</span>
+            </a>
+            {% endif %}
+
             {% if request.staff_role == 'owner' %}
             <p class="nh">Account & Store</p>
 

@@ -365,3 +365,86 @@ def wallet_payout(request, staff_id):
             else:
                 messages.info(request, f'{staff_locked.name} has ₹0 balance to settle.')
     return redirect('dashboard:wallet')
+
+
+@role_required('owner', 'manager')
+def dashboard_expenses(request):
+    """Store Expense Tracker: record, filter, and monitor operational expenses."""
+    from django.core.paginator import Paginator
+    from django.db.models import Q, Sum
+    from django.utils import timezone
+    from .forms import ExpenseForm
+    from .models import Expense
+
+    restaurant = request.restaurant
+
+    if request.method == 'POST':
+        form = ExpenseForm(request.POST)
+        if form.is_valid():
+            expense = form.save(commit=False)
+            expense.restaurant = restaurant
+            expense.recorded_by = request.user.username
+            expense.save()
+            messages.success(request, f'Recorded expense "{expense.title}" (₹{expense.amount:.0f}).')
+            return redirect('dashboard:expenses')
+        else:
+            messages.error(request, 'Please check the expense details and try again.')
+    else:
+        form = ExpenseForm()
+
+    today = timezone.localdate()
+    month_start = today.replace(day=1)
+
+    search_query = request.GET.get('q', '').strip()
+    from_date = request.GET.get('from_date', '').strip()
+    to_date = request.GET.get('to_date', '').strip()
+    category_filter = request.GET.get('category', '').strip()
+
+    base_qs = Expense.objects.filter(restaurant=restaurant)
+    today_expenses = base_qs.filter(expense_date=today).aggregate(s=Sum('amount'))['s'] or 0
+    month_expenses = base_qs.filter(expense_date__gte=month_start).aggregate(s=Sum('amount'))['s'] or 0
+    total_expenses = base_qs.aggregate(s=Sum('amount'))['s'] or 0
+    total_entries = base_qs.count()
+
+    filtered_qs = base_qs
+    if search_query:
+        filtered_qs = filtered_qs.filter(Q(title__icontains=search_query) | Q(notes__icontains=search_query))
+    if category_filter:
+        filtered_qs = filtered_qs.filter(category=category_filter)
+    if from_date:
+        filtered_qs = filtered_qs.filter(expense_date__gte=from_date)
+    if to_date:
+        filtered_qs = filtered_qs.filter(expense_date__lte=to_date)
+
+    filtered_total = filtered_qs.aggregate(s=Sum('amount'))['s'] or 0
+    paginator = Paginator(filtered_qs, 10)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    return render(request, 'dashboard/expenses.html', {
+        'restaurant': restaurant,
+        'form': form,
+        'expenses': page_obj,
+        'page_obj': page_obj,
+        'today_expenses': today_expenses,
+        'month_expenses': month_expenses,
+        'total_expenses': total_expenses,
+        'total_entries': total_entries,
+        'filtered_total': filtered_total,
+        'search_query': search_query,
+        'from_date': from_date,
+        'to_date': to_date,
+        'category_filter': category_filter,
+        'category_choices': Expense.CATEGORY_CHOICES,
+    })
+
+
+@role_required('owner', 'manager')
+def expense_delete(request, pk):
+    """Delete an expense entry belonging to the current restaurant."""
+    if request.method == 'POST':
+        from .models import Expense
+        expense = get_object_or_404(Expense, pk=pk, restaurant=request.restaurant)
+        title = expense.title
+        expense.delete()
+        messages.success(request, f'Expense "{title}" deleted.')
+    return redirect('dashboard:expenses')

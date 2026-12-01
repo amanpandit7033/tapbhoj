@@ -24,6 +24,10 @@ urlpatterns = [
     path('wallet/', views.dashboard_wallet, name='wallet'),
     path('wallet/<int:staff_id>/payout/', views.wallet_payout, name='wallet_payout'),
 
+    # Store Expenses
+    path('expenses/', views.dashboard_expenses, name='expenses'),
+    path('expenses/<int:pk>/delete/', views.expense_delete, name='expense_delete'),
+
     # Menu Manager
     path('menu/', menu_views.menu_manager, name='menu'),
     path('menu/category/add/', menu_views.category_create, name='category_create'),

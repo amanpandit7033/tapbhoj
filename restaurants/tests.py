@@ -293,5 +293,66 @@ class WaiterWalletTests(TestCase):
         self.assertEqual(WaiterWalletTransaction.objects.filter(staff=self.waiter, tx_type='payout').count(), 1)
 
 
+class ExpenseTrackerTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from django.utils import timezone
+        from accounts.models import OwnerProfile
+        from restaurants.models import Expense
+
+        User = get_user_model()
+        self.r1 = Restaurant.objects.create(
+            name='Store One', slug='store-one-exp', whatsapp_number='919876543210', status='active'
+        )
+        self.r2 = Restaurant.objects.create(
+            name='Store Two', slug='store-two-exp', whatsapp_number='919876543211', status='active'
+        )
+        self.owner1 = User.objects.create_user(username='exp_owner1', password='pw1')
+        OwnerProfile.objects.create(user=self.owner1, restaurant=self.r1)
+        self.owner2 = User.objects.create_user(username='exp_owner2', password='pw2')
+        OwnerProfile.objects.create(user=self.owner2, restaurant=self.r2)
+        self.Expense = Expense
+        self.today = timezone.localdate()
+
+    def test_owner_create_filter_and_delete_expense(self):
+        self.client.force_login(self.owner1)
+
+        # GET expenses page
+        resp = self.client.get('/dashboard/expenses/')
+        self.assertEqual(resp.status_code, 200)
+
+        # POST new expense
+        resp = self.client.post('/dashboard/expenses/', {
+            'title': 'Fresh Paneer 5kg',
+            'category': 'ingredients',
+            'amount': '1250',
+            'payment_method': 'cash',
+            'expense_date': self.today.isoformat(),
+            'notes': 'Morning dairy',
+        })
+        self.assertEqual(resp.status_code, 302)
+        exp = self.Expense.objects.get(restaurant=self.r1, title='Fresh Paneer 5kg')
+        self.assertEqual(float(exp.amount), 1250.0)
+
+        # Filter by category, search query, and date range
+        resp = self.client.get('/dashboard/expenses/?category=ingredients&q=Paneer')
+        self.assertContains(resp, 'Fresh Paneer 5kg')
+        resp_date = self.client.get(f'/dashboard/expenses/?from_date={self.today.isoformat()}&to_date={self.today.isoformat()}')
+        self.assertContains(resp_date, 'Fresh Paneer 5kg')
+        resp_other = self.client.get('/dashboard/expenses/?category=utilities')
+        self.assertNotContains(resp_other, 'Fresh Paneer 5kg')
+
+        # Cross-tenant delete blocked (404)
+        self.client.force_login(self.owner2)
+        self.assertEqual(self.client.post(f'/dashboard/expenses/{exp.pk}/delete/').status_code, 404)
+        self.assertTrue(self.Expense.objects.filter(pk=exp.pk).exists())
+
+        # Owner1 can delete own expense
+        self.client.force_login(self.owner1)
+        resp_del = self.client.post(f'/dashboard/expenses/{exp.pk}/delete/')
+        self.assertEqual(resp_del.status_code, 302)
+        self.assertFalse(self.Expense.objects.filter(pk=exp.pk).exists())
+
+
 
 
