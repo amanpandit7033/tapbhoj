@@ -1,3 +1,4 @@
+import uuid
 from django.db import models
 from restaurants.models import Restaurant
 
@@ -79,6 +80,13 @@ class OrderLog(models.Model):
     paid_at = models.DateTimeField(
         null=True,
         blank=True
+    )
+    receipt_token = models.UUIDField(
+        default=uuid.uuid4,
+        unique=True,
+        editable=False,
+        db_index=True,
+        help_text='Unguessable token for public digital receipt URLs.'
     )
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 

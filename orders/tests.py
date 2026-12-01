@@ -206,12 +206,14 @@ class OrdersAndInsightsTests(TestCase):
         self.assertEqual(status_res2.json()['payment_status'], 'paid')
         receipt_url = status_res2.json()['receipt_url']
 
-        # 6. Verify digital e-receipt page renders cleanly
+        # 6. Verify digital e-receipt page renders cleanly via UUID token and rejects numeric order ID
+        self.assertNotIn(f'/receipt/{order_id}/', receipt_url)
         receipt_page = self.client.get(receipt_url)
         self.assertEqual(receipt_page.status_code, 200)
         self.assertContains(receipt_page, 'Rasoi A')
         self.assertContains(receipt_page, 'Table 4')
         self.assertContains(receipt_page, '280')
+        self.assertEqual(self.client.get(f'/r/rasoi-a/receipt/{order_id}/').status_code, 404)
 
     def test_owner_cannot_verify_other_restaurant_payment(self):
         """Owner A cannot approve or modify payment status for Restaurant B's order."""

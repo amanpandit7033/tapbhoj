@@ -22,5 +22,5 @@ urlpatterns = [
     path('r/<slug:slug>/order-status/<int:order_id>/', check_order_status, name='order_status'),
     path('r/<slug:slug>/pay-upi/', submit_upi_payment, name='submit_upi_payment'),
     path('r/<slug:slug>/payment-status/<int:order_id>/', check_payment_status, name='payment_status'),
-    path('r/<slug:slug>/receipt/<int:order_id>/', order_receipt, name='receipt'),
+    path('r/<slug:slug>/receipt/<uuid:receipt_token>/', order_receipt, name='receipt'),
 ]

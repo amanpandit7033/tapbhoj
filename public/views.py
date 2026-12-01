@@ -74,7 +74,7 @@ def restaurant_menu(request, slug):
 
             if settling_order:
                 if settling_order.payment_status == 'paid':
-                    return redirect('public:receipt', slug=restaurant.slug, order_id=settling_order.id)
+                    return redirect('public:receipt', slug=restaurant.slug, receipt_token=settling_order.receipt_token)
                 else:
                     return redirect('public:order_tracking', slug=restaurant.slug, order_id=settling_order.id)
 
@@ -362,7 +362,7 @@ def order_tracking(request, slug, order_id):
 
     # If already paid, redirect straight to receipt
     if order.payment_status == 'paid':
-        return redirect('public:receipt', slug=restaurant.slug, order_id=order.id)
+        return redirect('public:receipt', slug=restaurant.slug, receipt_token=order.receipt_token)
 
     # Consolidated session orders for this table (Rounds 1, 2, 3...)
     if order.session:
@@ -495,7 +495,7 @@ def check_order_status(request, slug, order_id):
     restaurant = get_object_or_404(Restaurant, slug=slug)
     order = get_object_or_404(restaurant.orders, pk=order_id)
 
-    receipt_url = reverse('public:receipt', kwargs={'slug': slug, 'order_id': order.id})
+    receipt_url = reverse('public:receipt', kwargs={'slug': slug, 'receipt_token': order.receipt_token})
 
     return JsonResponse({
         'order_id': order.id,
@@ -577,7 +577,7 @@ def check_payment_status(request, slug, order_id):
     restaurant = get_object_or_404(Restaurant, slug=slug)
     order = get_object_or_404(restaurant.orders, pk=order_id)
 
-    receipt_url = reverse('public:receipt', kwargs={'slug': slug, 'order_id': order.id})
+    receipt_url = reverse('public:receipt', kwargs={'slug': slug, 'receipt_token': order.receipt_token})
 
     return JsonResponse({
         'order_id': order.id,
@@ -588,13 +588,13 @@ def check_payment_status(request, slug, order_id):
     })
 
 
-def order_receipt(request, slug, order_id):
+def order_receipt(request, slug, receipt_token):
     """
     Paperless digital invoice & receipt page for the customer.
     Displays items, totals, payment details, and Google Review button.
     """
     restaurant = get_object_or_404(Restaurant, slug=slug)
-    order = get_object_or_404(restaurant.orders, pk=order_id)
+    order = get_object_or_404(restaurant.orders, receipt_token=receipt_token)
 
     return render(request, 'public/receipt.html', {
         'restaurant': restaurant,
