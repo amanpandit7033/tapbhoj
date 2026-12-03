@@ -21,9 +21,9 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Figtree', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                        heading: ['Figtree', 'system-ui', 'sans-serif'],
+                        heading: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         primary: {
@@ -83,18 +83,23 @@
         }
     </script>
 
-    <!-- Google Fonts: Figtree & JetBrains Mono -->
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
         /* Critical FOUC prevention for Alpine.js */
         [x-cloak], .fouc-hidden { display: none !important; }
 
         body, button, input, select, textarea {
-            font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            font-optical-sizing: auto;
             -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
         }
         code, pre, .font-mono, .mono { font-family: 'JetBrains Mono', monospace; }
 
@@ -208,7 +213,8 @@
             background: rgba(40, 56, 145, 0.36);
         }
         .app-shell {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             font-optical-sizing: auto;
             background:
                 radial-gradient(900px 420px at 12% -5%, rgba(26, 201, 191, 0.10), transparent 60%),

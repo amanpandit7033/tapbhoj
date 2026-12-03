@@ -9,7 +9,7 @@
   <!-- Preconnect Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Compiled Tailwind CSS with auto cache-busting -->
   <link rel="stylesheet" href="{% static 'css/styles.css' %}?v={{ STATIC_VERSION }}">
@@ -19,6 +19,8 @@
     [x-cloak] { display: none !important; }
     :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); }
     html { -webkit-tap-highlight-color: transparent; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+    body, button, input, select, textarea { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
     * { scrollbar-width: thin; scrollbar-color: rgba(15, 23, 42, 0.18) transparent; }
     *::-webkit-scrollbar { width: 6px; height: 6px; }
     *::-webkit-scrollbar-track { background: transparent; }
